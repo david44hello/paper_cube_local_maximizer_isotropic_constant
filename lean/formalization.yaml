@@ -1,0 +1,133 @@
+version: v0.4
+project:
+  name: The Cube Locally Maximizes the Isotropic Constant among Origin-Symmetric Convex Bodies
+  description: >-
+    For n ≥ 2 we prove local maximality of the cube with equality (Theorem 1.1),
+    two-level stability for even log-concave densities (Theorem 1.2), the
+    local converse (Theorem 1.3), total variation and weak neighborhoods
+    (Corollary 1.4), optimal powers and dimension dependence (Proposition 1.5)
+    and local quadratic transport bounds for even log-concave densities
+    with identity covariance and sharp
+    orders in each fixed dimension (Theorem 9.1).
+  authors: [Dave Goel]
+  license: CC-BY-NC-SA-4.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.MG, math.PR]
+  msc2020: [52A23, 52A40, 60E15, 94A17]
+sources:
+- title: "The Cube Locally Maximizes the Isotropic Constant among Origin-Symmetric Convex Bodies"
+  authors: [Dave Goel]
+  id: "10.5281/zenodo.25671061"
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25671061
+  relationship: formalizes
+  note: "Version 1, December 26, 2026, DOI 10.5281/zenodo.25671062."
+related_formalizations:
+- id: "https://github.com/sarimsarfraz/log-rank/commit/b237825eaf188a7d6307686c26705a9b7a9623ff"
+  relationship: builds-on
+  note: "Selected declarations at b237825eaf188a7d6307686c26705a9b7a9623ff in CubeLocal/Brouwer/ under Apache-2.0. See NOTICE and licenses/LICENSE.logrank."
+- id: "https://github.com/mathschaeffner/EllipticRegularityLean/commit/1e29da02bcc6e3c2359a5b8e0559e76d02ec4002"
+  relationship: builds-on
+  note: "Selected declarations at 1e29da02bcc6e3c2359a5b8e0559e76d02ec4002 in CubeLocal/Brunn/ under Apache-2.0. See NOTICE and licenses/LICENSE.elliptic."
+- id: "https://github.com/google-deepmind/formal-papers/commit/da9b15ab8c9721efc19d9b9763e6ece65ddc7db7"
+  relationship: builds-on
+  note: "Selected declarations at da9b15ab8c9721efc19d9b9763e6ece65ddc7db7 in CubeLocal/Radial/PaperLib/ under Apache-2.0. See NOTICE and licenses/LICENSE.paperlib."
+- id: "https://github.com/TauCetiProject/TauCeti/commit/8da081f38942c3b2b4930ac863f772106d6ef9d8"
+  relationship: builds-on
+  note: "Selected declarations at 8da081f38942c3b2b4930ac863f772106d6ef9d8 in CubeLocal/Radial/TauCeti/ under Apache-2.0. See NOTICE and licenses/LICENSE.tauceti."
+prover:
+  name: Lean
+  version: v4.37.1
+dependencies:
+- name: mathlib
+  version: v4.37.1
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: The Cube Locally Maximizes the Isotropic Constant among Origin-Symmetric Convex Bodies
+  abstract: >-
+    For n ≥ 2 let Q = [−1, 1]ⁿ. The gap G = 2h − n ln 12 − ln det Cov uses
+    differential entropy h and natural logarithms. Let d be the infimum
+    of total variation distances (half the L¹ distance) to uniform laws
+    on invertible linear images of Q. For origin-symmetric convex bodies
+    within Banach–Mazur distance 1 + 10⁻⁶/n of Q, the cube maximizes the
+    isotropic constant uniquely up to linear maps, and G for the uniform
+    law is at least an absolute positive multiple of d. For even log-concave
+    probability densities the lower bound follows from two superlevel
+    inclusions in one frame. We also give local upper bounds and relative
+    weak neighborhoods. For even, upper semicontinuous log-concave probability
+    densities with identity covariance, the local upper bounds on the
+    infimum of squared quadratic transport distances to uniform laws on
+    orthogonal images of √3 Q have sharp orders in each fixed dimension.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  scope: >-
+    Theorems 1.1, 1.2, 1.3 and 9.1, Corollary 1.4 and Proposition 1.5,
+    including the sharpness and equality assertions. No external mathematical
+    results are required as hypotheses.
+automation:
+  methods:
+  - method: agent
+    models: [Claude, Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    Coordinates are functions on Fin n. Euclidean squared distances are
+    sums of squared coordinate differences. Densities are upper semicontinuous
+    representatives. All laws used for covariance
+    are even, so the raw second moment is the covariance. Weak neighborhoods
+    are expressed by finite families of bounded continuous tests. Sharpness
+    uses examples with positive distance to the cube arbitrarily close to zero. The guide describes the
+    different arguments used for product estimates, tail control and transport.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: CubeLocal
+  statements:
+  - source: >-
+      Theorem 1.1, version 1. Every origin-symmetric convex body in dimension n ≥ 2 at Banach–Mazur distance at most 1 + 10⁻⁶/n from the cube satisfies G(K) ≥ c d(K) for an absolute c > 0 as well as 12ⁿ det Cov(U_K) ≤ vol(K)² and L_K ≤ 1/√12. In this neighborhood equality in either of the last two bounds holds exactly for centered parallelepipeds.
+    lean: CubeLocal.local_cube
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Theorem 1.2, version 1. Set K_t = {x ∣ f(x) ≥ exp(−t) f(0)}. A nonnegative, even, upper semicontinuous, log-concave probability density in dimension n ≥ 2 satisfying Q/(1+η) ⊆ A K_s ⊆ A K_1 ⊆ Q for one invertible linear A, s = 10⁻⁷/n and η = 10⁻⁶/(32n) satisfies G ≥ c d for an absolute c > 0. Under these inclusions, the gap vanishes exactly for uniform laws on centered parallelepipeds.
+    lean: CubeLocal.local_density
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Theorem 1.3, version 1. For a nonnegative, even, upper semicontinuous, log-concave probability density in dimension n ≥ 2, G ≤ (4n+4)d − log(1−3nd) for d < 1/(3n), and G ≤ 12nd for d ≤ 1/(6n).
+    lean: CubeLocal.converse
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Corollary 1.4, version 1. For every nonnegative, even, upper semicontinuous, log-concave probability density in dimension n ≥ 2, d < (s/16)(η/8)ⁿ with s = 10⁻⁷/n and η = 10⁻⁶/(32n) implies the two-level condition and c d ≤ G ≤ 12nd with the same c as Theorem 1.2. In each fixed dimension the conclusions hold near the uniform law on every centered parallelepiped in the relative weak topology on these probability densities.
+    lean: CubeLocal.near_cube
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Proposition 1.5, version 1. Under the hypotheses of Theorem 1.1 G(K) ≥ c ((D−1)/8)ⁿ for D the Banach–Mazur distance to the cube and an absolute c > 0. This power is optimal in each fixed dimension. Both exponents on d in Corollary 1.4 are optimal and its upper bound needs a factor of order n. The examples are uniform laws on symmetric convex bodies.
+    lean: CubeLocal.optimal_powers
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Theorem 9.1, version 1. For nonnegative, even, upper semicontinuous, log-concave probability densities of covariance identity in dimension n ≥ 2, the infimum of the squared cost over orientations is at most an absolute constant times the profile of d for d < 1/(64n²), and at most the same constant times the profile of the gap in the total variation neighborhood d < (s/16)(η/8)ⁿ of Corollary 1.4, with s = 10⁻⁷/n and η = 10⁻⁶/(32n). The profile at v > 0 is v^(1+2/n) for n ≥ 3 and v² log(e+1/v) for n = 2, with value zero at v = 0. Both orders are sharp in each fixed dimension, including the logarithm for n = 2.
+    lean: CubeLocal.transport
+    module: RegistryChallenge
+    status: proved
