@@ -1,9 +1,9 @@
 # The Cube Locally Maximizes the Isotropic Constant among Origin-Symmetric Convex Bodies
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v1` (2026-12-26)  
+**Version:** `v2` (2026-12-27)  
 **Permanent record:** https://mathpreprints.org/BCZCM.CQVCS  
-**Preprint (Zenodo, v1):** https://doi.org/10.5281/zenodo.25671062  
+**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25695233  
 **All versions (Zenodo):** https://doi.org/10.5281/zenodo.25671061
 
 ## Abstract
@@ -12,11 +12,13 @@ The sharp slicing conjecture states that no origin-symmetric convex body has a l
 
 ## Contents
 
-- `paper/cube_local_maximizer_isotropic_constant_v1.pdf`: the paper (v1, 17 pages).
-- `paper/cube_local_maximizer_isotropic_constant_v1.tex`: its LaTeX source.
+- `paper/cube_local_maximizer_isotropic_constant_v2.pdf`: the paper (v2, 17 pages).
+- `paper/cube_local_maximizer_isotropic_constant_v2.tex`: its LaTeX source.
 - `lean/`: Lean 4 formalization (`lean/README.md`, `lean/WHAT_TO_READ.md`, `lean/CLAIM_MAP.tsv`, `lean/RegistryChallenge.lean`, `lean/RegistrySolution.lean`, `lean/comparator.json`, `lean/licenses/`).
 - `LICENSE`, `NOTICE`: repository license and third-party notices.
 - `SHA256SUMS`: checksums of the files.
+
+Earlier versions remain available at their tags.
 
 ## Lean 4 Formalization
 
@@ -36,8 +38,8 @@ Lean 4 and nanoda checked the proofs, and `lake comparator` checked that the six
 
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
-- **`v1-lean`** — [`timestamps/v1-lean/TIMESTAMP_PROOF.md`](timestamps/v1-lean/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1-lean/SHA256SUMS.txt`](timestamps/v1-lean/SHA256SUMS.txt) (238 files: lean/) | RFC 3161 (DigiCert): `2026-12-27 18:29:57 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-27 18:29 UTC`)
-- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-26 23:55:20 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981758** (`2026-12-27 00:08:52 UTC`)
+- **`v1-lean`** — [`timestamps/v1-lean/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_cube_local_maximizer_isotropic_constant/blob/main/timestamps/v1-lean/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1-lean/SHA256SUMS.txt`](https://github.com/david44hello/paper_cube_local_maximizer_isotropic_constant/blob/main/timestamps/v1-lean/SHA256SUMS.txt) (238 files: lean/) | RFC 3161 (DigiCert): `2026-12-27 18:29:57 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-27 18:29 UTC`)
+- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_cube_local_maximizer_isotropic_constant/blob/main/timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](https://github.com/david44hello/paper_cube_local_maximizer_isotropic_constant/blob/main/timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-26 23:55:20 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981758** (`2026-12-27 00:08:52 UTC`)
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
 
