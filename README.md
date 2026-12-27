@@ -14,17 +14,29 @@ The sharp slicing conjecture states that no origin-symmetric convex body has a l
 
 - `paper/cube_local_maximizer_isotropic_constant_v1.pdf`: the paper (v1, 17 pages).
 - `paper/cube_local_maximizer_isotropic_constant_v1.tex`: its LaTeX source.
+- `lean/`: Lean 4 formalization (`lean/README.md`, `lean/WHAT_TO_READ.md`, `lean/CLAIM_MAP.tsv`, `lean/RegistryChallenge.lean`, `lean/RegistrySolution.lean`, `lean/comparator.json`, `lean/licenses/`).
+- `LICENSE`, `NOTICE`: repository license and third-party notices.
 - `SHA256SUMS`: checksums of the files.
+
+## Lean 4 Formalization
+
+Lean 4 and nanoda checked the proofs, and `lake comparator` checked that the six proved theorems match their stated declarations. The [Lean 4 formalization](lean/README.md) covers all six main results of version 1 (Theorems 1.1, 1.2, 1.3, and 9.1, Corollary 1.4, and Proposition 1.5, including the equality and sharpness assertions), using only Lean's three standard axioms with no external mathematical results assumed. The global symmetric slicing and entropy conjectures remain open.
+
+- Lean 4 source: https://github.com/david44hello/paper_cube_local_maximizer_isotropic_constant/tree/main/lean
+- Proof guide & claim map: [`lean/README.md`](lean/README.md), [`lean/WHAT_TO_READ.md`](lean/WHAT_TO_READ.md), [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv)
 
 ## License
 
 - The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+- The Lean 4 files and the documentation of this repository: Copyright (C) Dave Goel 2026–now. All rights reserved.
+- Third-party files listed by path and upstream revision in `NOTICE` retain their original Apache-2.0 licenses (see `NOTICE` and `lean/licenses/`).
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs
 
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
+- **`v1-lean`** — [`timestamps/v1-lean/TIMESTAMP_PROOF.md`](timestamps/v1-lean/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1-lean/SHA256SUMS.txt`](timestamps/v1-lean/SHA256SUMS.txt) (238 files: lean/) | RFC 3161 (DigiCert): `2026-12-27 18:29:57 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-27 18:29 UTC`)
 - **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-26 23:55:20 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981758** (`2026-12-27 00:08:52 UTC`)
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.

@@ -1,0 +1,7 @@
+paper_claim	paper_section	lean_declaration	scope_class	scope_notes	comparator
+Theorem 1.1	Section 1	CubeLocal.local_cube	PROVED	For bodies at Banach–Mazur distance at most 1 + 10⁻⁶/n from the cube, the lower bound linear in total variation, determinant and isotropic constant bounds, and both equality cases.	yes
+Theorem 1.2	Section 1	CubeLocal.local_density	PROVED	Under the two-level inclusions in one common frame, the lower bound linear in total variation and the zero-gap characterization.	yes
+Theorem 1.3	Section 1	CubeLocal.converse	PROVED	The gap upper bound for total variation distance d < 1/(3n) and the linear bound for d ≤ 1/(6n).	yes
+Corollary 1.4	Section 1	CubeLocal.near_cube	PROVED	Explicit total variation radius and weak neighborhoods with the same lower constant as Theorem 1.2.	yes
+Proposition 1.5	Section 1	CubeLocal.optimal_powers	PROVED	Banach–Mazur power bound, best powers and dimension factor.	yes
+Theorem 9.1	Section 9	CubeLocal.transport	PROVED	For identity covariance, both local squared transport bounds with one absolute factor for the infimum over orientations, and sharp orders in every fixed dimension.	yes

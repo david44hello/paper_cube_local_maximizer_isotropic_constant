@@ -1,0 +1,18 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "CubeLocal.local_cube",
+    "CubeLocal.local_density",
+    "CubeLocal.converse",
+    "CubeLocal.near_cube",
+    "CubeLocal.optimal_powers",
+    "CubeLocal.transport"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
