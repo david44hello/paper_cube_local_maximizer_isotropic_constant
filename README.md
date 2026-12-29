@@ -1,31 +1,32 @@
-# The Cube Locally Maximizes the Isotropic Constant among Origin-Symmetric Convex Bodies
+# The Sharp Slicing Conjecture for Symmetric Convex Bodies Holds Near the Cube in Every Dimension
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v2` (2026-12-27)  
+**Version:** `v3` (2026-12-29)  
 **Permanent record:** https://mathpreprints.org/BCZCM.CQVCS  
-**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25695233  
-**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25671061
+**Preprint (Zenodo, v3):** https://doi.org/10.5281/zenodo.25748298  
+**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25671061  
+**Hexagon Math:** https://hexagonmath.org/2612.09853
 
 ## Abstract
 
-The sharp slicing conjecture states that no origin-symmetric convex body has a larger isotropic constant than the cube, that is, L_K ≤ 1/√12. We prove that in every dimension n ≥ 2 the cube is a strict local maximizer, up to invertible linear maps: every such body K ⊂ ℝ^n at Banach–Mazur distance at most 1 + 10^(−6)/n from the cube satisfies this bound, with equality exactly when K is a parallelepiped. No assumption on the faces of K is needed. The entropy form of the conjecture states that the gap G(X) = 2h(X) − n log 12 − log det Cov(X) is never negative for random vectors X in ℝ^n with an even log-concave density, where h is the differential entropy. For the uniform law on K the gap is −2n log(√12 L_K). We prove G(X) ≥ 0 whenever two superlevel sets of the density are close enough, in an explicit sense, to one common cube. In each fixed dimension this covers all even log-concave laws with densities in a weak neighborhood of the uniform law on any centered parallelepiped. In both results the gap is at least an absolute positive constant times the total variation distance d from the law to the uniform laws on centered parallelepipeds. Conversely, G(X) ≤ 12nd for every even log-concave law with a density and d ≤ 1/(6n). Cutting off the corners of the cube shows that the first power of d is optimal in both bounds and a factor of order n is necessary in the second. For even log-concave densities with identity covariance and 0 < d < 1/(64n²), the squared quadratic Wasserstein distance to the nearest rotated cube with identity covariance is at most C d^(1 + 2/n) if n ≥ 3 and C d² log(e + 1/d) if n = 2, with an absolute constant C. In a smaller total variation neighborhood the same bounds hold with G(X) in place of d. These rates are sharp in each fixed dimension. Both conjectures remain open in general.
+The sharp slicing conjecture for symmetric bodies states that the cube has the largest isotropic constant among all origin-symmetric convex bodies in ℝ^n. We prove that in every dimension n ≥ 2 the cube is a strict local maximizer, up to invertible linear maps, among all such bodies within Banach–Mazur distance 1 + 10^(−6)/n of it. The entropy form of the conjecture states that among all even log-concave densities with a given covariance matrix the uniform density on a centered parallelepiped has the smallest entropy. In each fixed dimension n ≥ 2 we prove this for all such densities close enough to one of these uniform densities. In both cases the entropy (for a body, that of its uniform density) exceeds the conjectured minimum by at least an absolute positive constant times the total variation distance to the set of uniform densities on centered parallelepipeds, and this linear rate is optimal. For such densities with identity covariance we also bound the quadratic transport distance to the nearest rotated cube, at a rate that is sharp in each fixed dimension. Both conjectures remain open in general.
+
+## Lean 4 Verification
+
+Lean 4 and nanoda checked the proofs, and `lake comparator` checked that the six proved theorems match their stated declarations. The [Lean 4 formalization](lean/README.md) covers all six main results (Theorems 1.1, 1.2, 1.3, and 9.1, Corollary 1.4, and Proposition 1.5, including the equality and sharpness assertions), using only Lean's three standard axioms with no external mathematical results assumed. The global symmetric slicing and entropy conjectures remain open.
+
+Theorem numbers as in version 3 of the paper.
+
+Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_cube_local_maximizer_isotropic_constant/
 
 ## Contents
 
-- `paper/cube_local_maximizer_isotropic_constant_v2.pdf`: the paper (v2, 17 pages).
-- `paper/cube_local_maximizer_isotropic_constant_v2.tex`: its LaTeX source.
-- `lean/`: Lean 4 formalization (`lean/README.md`, `lean/WHAT_TO_READ.md`, `lean/CLAIM_MAP.tsv`, `lean/RegistryChallenge.lean`, `lean/RegistrySolution.lean`, `lean/comparator.json`, `lean/licenses/`).
-- `LICENSE`, `NOTICE`: repository license and third-party notices.
+- `paper/cube_local_maximizer_isotropic_constant_v3.pdf`: the paper (v3, 24 pages).
+- `paper/cube_local_maximizer_isotropic_constant_v3.tex`: its LaTeX source.
+- `lean/`: the Lean 4 formalization.
 - `SHA256SUMS`: checksums of the files.
 
 Earlier versions remain available at their tags.
-
-## Lean 4 Formalization
-
-Lean 4 and nanoda checked the proofs, and `lake comparator` checked that the six proved theorems match their stated declarations. The [Lean 4 formalization](lean/README.md) covers all six main results of version 1 (Theorems 1.1, 1.2, 1.3, and 9.1, Corollary 1.4, and Proposition 1.5, including the equality and sharpness assertions), using only Lean's three standard axioms with no external mathematical results assumed. The global symmetric slicing and entropy conjectures remain open.
-
-- Lean 4 source: https://github.com/david44hello/paper_cube_local_maximizer_isotropic_constant/tree/main/lean
-- Proof guide & claim map: [`lean/README.md`](lean/README.md), [`lean/WHAT_TO_READ.md`](lean/WHAT_TO_READ.md), [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv)
 
 ## License
 

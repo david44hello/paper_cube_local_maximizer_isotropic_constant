@@ -1,0 +1,1118 @@
+
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,shapes.geometric,calc,patterns}
+\definecolor{greenline}{HTML}{15803D}
+\definecolor{greenfill}{HTML}{4ADE80}
+\definecolor{greenpriorfill}{HTML}{D1FAE5}
+\definecolor{redline}{HTML}{DC2626}
+\definecolor{redfill}{HTML}{F05252}
+\definecolor{grayopen}{HTML}{CBD5E1}
+\definecolor{grayedge}{HTML}{64748B}
+\definecolor{blueline}{HTML}{1D4ED8}
+\definecolor{bluefill}{HTML}{BFDBFE}
+\definecolor{ink}{HTML}{111827}
+\definecolor{inkmuted}{HTML}{4B5563}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={The Sharp Slicing Conjecture for Symmetric Convex Bodies Holds Near the Cube in Every Dimension},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Open Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\TV}{d_{\mathrm{TV}}}
+\newcommand{\BM}{d_{\mathrm{BM}}}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\title[The sharp slicing conjecture near the cube]{The Sharp Slicing Conjecture for Symmetric Convex Bodies Holds Near the Cube in Every Dimension}
+\author{Dave Goel}
+\subjclass[2020]{Primary 52A23; Secondary 52A40, 60E15, 94A17}
+\keywords{slicing problem, isotropic constant, cube, local maximizer, stability, log-concave measures, differential entropy, total variation distance, Wasserstein distance}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25671062}{December 26, 2026, 23:55 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/BCZCM.CQVCS}{mathpreprints.org/BCZCM.CQVCS}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+The sharp slicing conjecture for symmetric bodies states that the cube has the largest isotropic constant among all origin-symmetric convex bodies in $\mathbb R^n$. We prove that in every dimension $n\ge2$ the cube is a strict local maximizer, up to invertible linear maps, among all such bodies within Banach--Mazur distance $1+10^{-6}/n$ of it. The entropy form of the conjecture states that among all even log-concave densities with a given covariance matrix the uniform density on a centered parallelepiped has the smallest entropy. In each fixed dimension $n\ge2$ we prove this for all such densities close enough to one of these uniform densities. In both cases the entropy (for a body, that of its uniform density) exceeds the conjectured minimum by at least an absolute positive constant times the total variation distance to the set of uniform densities on centered parallelepipeds, and this linear rate is optimal. For such densities with identity covariance we also bound the quadratic transport distance to the nearest rotated cube, at a rate that is sharp in each fixed dimension. Both conjectures remain open in general.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/BCZCM.CQVCS}{mathpreprints.org/BCZCM.CQVCS} and \href{https://github.com/david44hello/paper_cube_local_maximizer_isotropic_constant/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-26, 23:55 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25671062}{doi:10.5281/zenodo.25671062} (latest \href{https://doi.org/10.5281/zenodo.25671061}{25671061}) \textperiodcentered{} \href{https://github.com/david44hello/paper_cube_local_maximizer_isotropic_constant/tree/v1}{GitHub v1}
+\item \textbf{2026-12-27, 19:00 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25695233}{doi:10.5281/zenodo.25695233} \textperiodcentered{} \href{https://github.com/david44hello/paper_cube_local_maximizer_isotropic_constant/tree/v2}{GitHub v2}
+\item \textbf{2026-12-29, 10:45 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25748298}{doi:10.5281/zenodo.25748298} \textperiodcentered{} \href{https://github.com/david44hello/paper_cube_local_maximizer_isotropic_constant/tree/v3}{GitHub v3}
+\end{itemize}}
+\footnotetext[2]{\raggedright\urlstyle{same}\mathchardef\UrlBigBreakPenalty=10000 Lean source link (when available):\\\url{https://github.com/david44hello/paper_cube_local_maximizer_isotropic_constant/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{Introduction and results}
+\suppressfloats[t]
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=84mm,y=19mm,font=\small,>={Stealth[length=2.2mm]}]
+\def\slope{0.8333}
+\def\xmax{1.55}
+\def\ybot{-1.36}
+\begin{scope}
+\node[anchor=west,font=\small\bfseries] at (-0.13,1.72) {(a) Previously known, for bodies in any dimension $n\ge3$};
+\fill[grayopen] (0,0) -- (\xmax,{\slope*\xmax}) -- (\xmax,{-\slope*\xmax}) -- cycle;
+\draw[grayedge] (\xmax,{\slope*\xmax}) -- (0,0) -- (\xmax,{-\slope*\xmax});
+\draw[inkmuted,dashed] (0,0) -- (0.60,0) (1.47,0) -- (\xmax,0);
+\node[inkmuted,rotate=10.7,font=\footnotesize] at (0.72,0.74) {trivial bound};
+\draw[->,ink] (0,\ybot) -- (0,1.36) node[anchor=west,xshift=0.8mm] {isotropic constant $L_K$};
+\draw[->,ink] (0,\ybot) -- ({\xmax+0.05},\ybot);
+\node[ink] at (1.035,0) {\textbf{above or below the cube? open}};
+\node[anchor=east,ink] at (-0.02,0) {$\dfrac1{\sqrt{12}}$};
+\node[circle,fill=ink,inner sep=1.6pt] at (0,0) {};
+\node[ink,anchor=west] at (0.10,0.80) {the cube};
+\draw[ink,->] (0.10,0.72) -- (0.012,0.10);
+\draw[ink] (0,\ybot) -- ++(0,-0.06) node[below] {$1$};
+\node[ink,anchor=north] at (0.78,{\ybot-0.36}) {Banach--Mazur distance from $K$ to the cube};
+\end{scope}
+\begin{scope}[yshift=-76mm]
+\node[anchor=west,font=\small\bfseries] at (-0.13,1.72) {(b) This paper, for the same bodies};
+\fill[grayopen] (1,{\slope}) -- (\xmax,{\slope*\xmax}) -- (\xmax,{-\slope*\xmax}) -- (1,{-\slope}) -- cycle;
+\fill[redfill] (0,0) -- (1,{\slope}) -- (1,0) -- cycle;
+\fill[greenfill] (0,0) -- (1,{-\slope}) -- (1,0) -- cycle;
+\draw[grayedge] (\xmax,{\slope*\xmax}) -- (0,0) -- (\xmax,{-\slope*\xmax});
+\draw[greenline,line width=1.6pt] (0,0) -- (1,0);
+\draw[inkmuted,dashed] (1,0) -- (\xmax,0);
+\draw[ink] (1,{-\slope}) -- (1,{\slope});
+\draw[ink,densely dotted] (1,\ybot) -- (1,{-\slope});
+\draw[->,ink] (0,\ybot) -- (0,1.36) node[anchor=west,xshift=0.8mm] {isotropic constant $L_K$};
+\draw[->,ink] (0,\ybot) -- ({\xmax+0.05},\ybot);
+\node[ink] at (0.76,0.27) {\textbf{no body here}};
+\node[ink] at (0.70,-0.23) {\textbf{all bodies are here}};
+\node[ink,align=center] at (1.275,0.42) {not covered\\by this paper};
+\node[anchor=east,ink] at (-0.02,0) {$\dfrac1{\sqrt{12}}$};
+\node[star,star points=5,star point ratio=2.3,fill=greenline,draw=ink,line width=0.3pt,inner sep=1.8pt] at (0,0) {};
+\node[ink,anchor=west,align=left] at (0.10,0.86) {the cube: strict\\local maximum};
+\draw[ink,->] (0.10,0.72) -- (0.016,0.13);
+\foreach \pos/\lab in {0/{$1$},1/{$1+10^{-6}/n$}} \draw[ink] (\pos,\ybot) -- ++(0,-0.06) node[below] {\lab};
+\node[ink,anchor=north] at (0.78,{\ybot-0.36}) {Banach--Mazur distance from $K$ to the cube};
+\end{scope}
+\end{tikzpicture}
+\caption{The isotropic constant of an origin-symmetric convex body $K$ near the cube, drawn to scale for $n=3$. Both axes are strongly magnified. (a)~If $K$ has Banach--Mazur distance $\lambda$ to the cube, the inclusions alone give $\lambda^{-(n+2)/2}\le\sqrt{12}\,L_K\le\lambda^{(n+2)/2}$. This is the gray wedge. It was open whether a body near the cube can lie in the upper half. Only in the plane was this excluded, by \cite{BB}. (b)~This paper excludes the upper half for $\lambda\le1+10^{-6}/n$ in every dimension $n\ge2$, and in this range only the linear images of the cube attain $1/\sqrt{12}$ (Theorem~\ref{th:body}).}
+\label{fig:funnel}
+\end{figure}
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=84mm,y=25mm,font=\small,>={Stealth[length=2.2mm]}]
+\def\xmax{1.5}
+\def\low{0.16}
+\def\ybot{-0.75}
+\def\ytop{1.25}
+\begin{scope}
+\node[anchor=west,font=\small\bfseries] at (-0.13,1.60) {(a) Previously known, for even log-concave densities in any dimension $n\ge2$};
+\fill[grayopen] (0,\ybot) rectangle (\xmax,\ytop);
+\draw[inkmuted,dashed] (0,0) -- (0.42,0) (1.14,0) -- (\xmax,0);
+\draw[->,ink] (0,\ybot) -- (0,{\ytop+0.1}) node[anchor=west,xshift=0.8mm] {entropy gap $G(X)$};
+\draw[->,ink] (0,\ybot) -- ({\xmax+0.05},\ybot);
+\node[ink] at (0.78,0) {\textbf{positive or negative? open}};
+\node[anchor=east,ink] at (-0.02,0) {$0$};
+\node[circle,fill=ink,inner sep=1.6pt] at (0,0) {};
+\draw[ink] (0,\ybot) -- ++(0,-0.05) node[below] {$0$};
+\node[ink,anchor=north] at (0.78,{\ybot-0.24}) {total variation distance $d$ to the nearest parallelepiped};
+\end{scope}
+\begin{scope}[yshift=-76mm]
+\node[anchor=west,font=\small\bfseries] at (-0.13,1.60) {(b) This paper, for the same densities};
+\fill[redfill] (0,\ybot) rectangle (\xmax,\ytop);
+\fill[grayopen] (1,\ybot) -- (\xmax,\ybot) -- (\xmax,\ytop) -- (\ytop,\ytop) -- (1,1) -- cycle;
+\fill[greenfill] (0,0) -- (1,1) -- (1,\low) -- cycle;
+\draw[greenline,line width=1.4pt] (0,0) -- (\ytop,\ytop);
+\draw[greenline,line width=1.4pt] (0,0) -- (1,\low);
+\draw[ink] (1,\ybot) -- (1,1);
+\draw[inkmuted,dashed] (0,0) -- (\xmax,0);
+\draw[->,ink] (0,\ybot) -- (0,{\ytop+0.1}) node[anchor=west,xshift=0.8mm] {entropy gap $G(X)$};
+\draw[->,ink] (0,\ybot) -- ({\xmax+0.05},\ybot);
+\node[ink] at (0.757,0.42) {\textbf{all densities are here}};
+\node[ink] at (0.36,0.86) {\textbf{impossible}};
+\node[ink] at (0.50,-0.38) {\textbf{impossible}};
+\node[ink,align=center] at (1.26,0.50) {sign not covered\\in general};
+\node[ink,anchor=west] at (1.13,1.02) {$G=12n\,d$};
+\node[ink,rotate=2.7] at (0.83,0.225) {$G=c\,d$};
+\node[ink,anchor=west] at (0.05,0.52) {parallelepipeds};
+\draw[ink,->] (0.09,0.43) -- (0.016,0.09);
+\node[anchor=east,ink] at (-0.02,0) {$0$};
+\node[star,star points=5,star point ratio=2.3,fill=greenline,draw=ink,line width=0.3pt,inner sep=1.8pt] at (0,0) {};
+\draw[ink] (0,\ybot) -- ++(0,-0.05) node[below] {$0$};
+\draw[ink] (1,\ybot) -- ++(0,-0.05) node[below] {explicit radius $r_n$};
+\node[ink,anchor=north] at (0.78,{\ybot-0.24}) {total variation distance $d$ to the nearest parallelepiped};
+\end{scope}
+\end{tikzpicture}
+\caption{The entropy gap $G(X)$ of an even log-concave density against its total variation distance $d=d(X)$ to the uniform laws on centered parallelepipeds. For $d<r_n=(s/16)(\eta/8)^n$, with $s,\eta$ from Theorem~\ref{th:density}, the gap lies between $c\,d$ and $12n\,d$ (Corollary~\ref{cor:near}). The upper bound holds up to $d=1/(6n)$, far to the right of the picture (Theorem~\ref{th:upper}). The constant $c>0$ is absolute but not explicit, so the slope of the lower line is only an illustration.}
+\label{fig:gap}
+\end{figure}
+
+
+Does every convex body of volume one in $\R^n$ have a hyperplane section whose volume is at least an absolute constant? Bourgain asked this question in 1986 \cite{Bourgain}, and it became known as the slicing problem. It is equivalent to Problem 8.3 in Gardner's book \emph{Geometric Tomography} \cite{Gardner}. The problem was central in high-dimensional convex geometry until 2024, when Klartag and Lehec \cite{KL}, using a bound of Guan \cite{Guan}, answered it in the affirmative. An equivalent formulation asks for a bound, independent of the dimension, on the isotropic constant
+\[
+ L_K=\left(\det\Cov(U_K)/|K|^2\right)^{1/(2n)}
+\]
+of a convex body $K\subset\R^n$. Here $|K|$ is the volume of $K$, $U_K$ is the uniform probability on $K$, and $\Cov(U_K)$ is the covariance matrix of a random point with this law. The number $L_K$ does not change under invertible affine maps.
+
+Once a universal bound is known, we would like to know the best one and the bodies that attain it. A recent preprint of OpenAI \cite{OpenAI} proves that the simplex has the largest isotropic constant among all convex bodies. Among origin-symmetric convex bodies the cube is expected to be extremal. The sharp slicing conjecture for symmetric bodies states that
+\begin{equation}\label{eq:slicing}
+ L_K\le \frac1{\sqrt{12}}\qquad\text{for every convex body }K=-K,
+\end{equation}
+where $1/\sqrt{12}$ is the isotropic constant of the cube. Ball \cite[p.~83]{Ball} suggested this bound in 1988. In 2001 Bisztriczky and B\"or\"oczky \cite{BB} proved it in the plane and conjectured it in all higher dimensions. Fradelizi and Mar\'in Sola state it as Conjecture~1 in \cite{FMS}, and it remains open for every $n\ge3$ \cite[Update, p.~14]{Gardner}. If it is true in all dimensions, then so is a well-known conjecture in number theory that is attributed to Minkowski, see \cite[Section~6.1]{RSD} and \cite[p.~2]{Magazinov}. That conjecture says that for every lattice of determinant one in $\R^n$, every translate of the lattice contains a point for which the product of the coordinates is at most $2^{-n}$ in absolute value.
+
+The slicing conjecture also has an entropy form. For a random vector $X$ in $\R^n$ with density $f$ we define the gap
+\[
+ G(X)=2h(X)-n\log12-\log\det\Cov(X),\qquad h(X)=-\int_{\R^n}f\log f,
+\]
+with natural logarithms and $0\log0=0$. The entropy form states that $G(X)\ge0$ for every even log-concave probability density \cite[Conjecture 4(ii)]{FMS}. In other words, among all even log-concave laws with a given covariance matrix, the uniform law on a parallelepiped should have the smallest entropy. For a convex body we write $G(K)=G(U_K)=-2n\log(\sqrt{12}\,L_K)$, so for uniform laws the two inequalities are the same.
+
+In this paper we prove both inequalities near the cube. If we bend, cut or round a cube slightly, its volume and its inertia change by amounts of the same order, so comparing volumes alone does not tell us whether the isotropic constant goes up or down. We show that it always goes down, unless the new body is itself a linear image of the cube (Figure~\ref{fig:funnel}).
+
+The gap also controls the distance to the parallelepipeds. When $K$ is close to a cube, we prove that $G(K)$ is at least an absolute constant times the total variation distance from $U_K$ to the nearest uniform law on a parallelepiped (Theorem~\ref{th:body}). For a general density there is no single body to compare with the cube, and the support may be unbounded. We show in Theorem~\ref{th:density} that the same linear bound holds as soon as two specific superlevel sets are close to one common parallelepiped. Conversely, when this distance is small, $G(X)$ is at most of order $n$ times the distance (Theorem~\ref{th:upper}), so near the cube the gap and the total variation distance control each other (Figure~\ref{fig:gap}).
+
+By cutting the corners off the cube, we see that a linear rate is optimal in both directions and that the factor of order $n$ cannot be removed (Proposition~\ref{prop:sharp}). For densities with identity covariance we also estimate the quadratic transport distance to the nearest rotated cube. In Theorem~\ref{th:transport} we bound it by a power of the total variation distance, with a logarithmic correction in the plane, and show that this rate is sharp in each fixed dimension.
+
+\subsection*{Statement of the results}
+Throughout, $Q_n=[-1,1]^n$, $n\ge2$, convex bodies are compact with nonempty interior, and we use upper semicontinuous representatives of full-dimensional log-concave densities. Write
+\[
+ d(X)=\inf_{P}\TV(X,U_P),\qquad d(K)=d(U_K),
+\]
+where $P$ ranges over the nonsingular linear images of $Q_n$, which we call centered parallelepipeds, and $\TV$ is half the $L^1$ distance between densities. We identify random vectors with their laws in these expressions. Both $G$ and $d$ are invariant under invertible linear maps. For $K=-K$ we use
+\[
+ \BM(K,Q_n)=\inf\{\lambda\ge1:Q_n/\lambda\subset AK\subset Q_n,\ A\in\mathrm{GL}(n)\}.
+\]
+The infimum is attained by compactness, since the inclusions bound the norms of $A$ and $A^{-1}$ along a minimizing sequence. We allow equality in $\subset$. The constants in $\lesssim$, $\gtrsim$ and $\asymp$ are absolute.
+
+\begin{theorem}\label{th:body}
+Let $n\ge2$ and let $K=-K$ be a convex body in $\R^n$ with $\BM(K,Q_n)\le 1+10^{-6}/n$. Then
+\[
+ G(K)\ge c\,d(K)
+\]
+for an absolute $c>0$. In particular $|K|^2\ge 12^n\det\Cov(U_K)$, that is, $L_K\le1/\sqrt{12}$, with equality exactly for centered parallelepipeds.
+\end{theorem}
+
+In terms of the isotropic constant the first bound says $L_K\le e^{-c\,d(K)/(2n)}/\sqrt{12}$.
+
+\begin{theorem}\label{th:density}
+Let $X$ have an even log-concave density $f$ in $\R^n$, $n\ge2$. Set $K_t=\{x:f(x)\ge e^{-t}f(0)\}$, $s=10^{-7}/n$ and $\eta=10^{-6}/(32n)$. Suppose that for some invertible linear map $T$
+\[
+ (1+\eta)^{-1}Q_n\subset TK_s\subset TK_1\subset Q_n .
+\]
+Then $G(X)\ge c\,d(X)$ for an absolute $c>0$. Moreover $G(X)=0$ exactly for uniform laws on centered parallelepipeds.
+\end{theorem}
+
+\begin{theorem}\label{th:upper}
+Let $X$ have an even log-concave density in $\R^n$, $n\ge2$, with $d=d(X)<1/(3n)$. Then
+\[
+ G(X)\le(4n+4)d-\log(1-3nd).
+\]
+In particular $G(X)\le12nd$ if $d\le1/(6n)$.
+\end{theorem}
+
+\begin{corollary}\label{cor:near}
+For $s,\eta$ as in Theorem~\ref{th:density}, every $X$ with an even log-concave density and
+\[
+ d(X)<(s/16)(\eta/8)^n
+\]
+satisfies the hypothesis of Theorem~\ref{th:density} on the two superlevel sets. Hence, with $c$ from that theorem,
+\[
+ c\,d(X)\le G(X)\le12n\,d(X).
+\]
+In each fixed dimension these conclusions hold in a weak neighborhood of the uniform law on any centered parallelepiped within the even log-concave laws with densities.
+\end{corollary}
+
+\begin{proposition}\label{prop:sharp}
+For $K$ as in Theorem~\ref{th:body} and $\tau=\BM(K,Q_n)-1$ we have $G(K)\ge c(\tau/8)^n$ for an absolute $c>0$. In each fixed dimension the exponent $n$ in this lower bound cannot be decreased. In Corollary~\ref{cor:near} the exponent one on $d(X)$ cannot be decreased in the lower bound or increased in the upper bound, even for uniform laws on origin-symmetric convex bodies. The factor $n$ in the upper bound of Corollary~\ref{cor:near} cannot be replaced by $o(n)$ uniformly in dimension.
+\end{proposition}
+
+\subsection*{Idea of the proof}
+We compare $K$ with the cube along the rays from the origin. On a face of the cube, let $f$ be the convex function that measures how much the gauge of $K$ exceeds the gauge of the cube. Where $f>0$ the body lies inside the cube, and at the point $\theta$ of the face it loses volume in proportion to $f$ and inertia in proportion to $|\theta|^2f$. When we balance the two losses, we find that to first order the gap of $K$ is $n$ times the average over all faces of
+\[
+ \E\big[(3|z|^2-(n-1))f(z)\big],
+\]
+where $z$ is uniform on the face. The weight $3|z|^2-(n-1)$ is orthogonal to all affine functions. Integrating by parts twice turns this average into a weighted average of the second derivatives of $f$ (see \eqref{eq:facehessian}), which is nonnegative because $f$ is convex. This is the first-order reason why no nearby body can beat the cube.
+
+This alone does not suffice. The first-order term does not see the affine part of $f$, but the terms of second order do, and they have no definite sign. If $f$ is nearly affine, they could be larger than the first-order term. We therefore remove the affine part before we expand. A fixed point argument gives one linear change of coordinates that serves all faces at once. In the new coordinates $f$ has mean zero on every face, and its weighted mean slopes vanish there. For such a function we can bound the mean of $|f|$ by the same weighted average of second derivatives, with a constant that does not depend on the dimension of the face. A similar estimate bounds the mean of $f^2$, with the size of $f$ as an additional factor. In the neighborhood of Theorem~\ref{th:body} this size is at most a small multiple of $1/n$, and the first-order term then controls the terms of second order. It also controls the volume between $K$ and the cube, and this yields the linear lower bound for bodies.
+
+We reduce the case of densities to the case of bodies. Fradelizi and Mar\'in Sola \cite[Proposition 5.1(i) and Lemma 5.1]{FMS} used bodies with cube fibers of increasing dimension to derive the functional inequality from the geometric one in all higher dimensions. We need only one such dimension. We take the product of $X$ with a cube of dimension $n$ and apply Ball's radial moment construction \cite[Theorem~5 and proof of Theorem~7]{Ball} in dimension $2n$. We obtain a symmetric convex body close to a cube, to which our result for bodies applies. The sections of this body over the points of $\R^n$ are again cubes, and an estimate on their heights transfers the linear bound to the density of $X$.
+
+To our knowledge the following steps are new. We choose coordinates for all faces simultaneously. We bound the mean oscillation of $f$ on a face by its second derivatives, with constants that do not depend on the dimension. We compare the losses of volume and inertia along rays with their signs, and we control the heights of the cube sections. Sections~\ref{sec:fit} to \ref{sec:transport} contain the main line of the argument, and the longer verifications are in the appendices.
+
+\subsection*{Earlier work}
+In dimension two the inequality $L_K\le1/\sqrt{12}$ is known for all origin-symmetric convex bodies by work of Bisztriczky and B\"or\"oczky \cite[Theorem~2.1]{BB}, with equality only for parallelograms. In this dimension our local bound adds the control of the distance to parallelepipeds. In higher dimensions explicit bounds are known. Kipp and Milman \cite[Theorem~1.1]{KM} proved $L_K<0.343$ for all symmetric bodies, and they report that numerical optimization lowers this to about $0.293$ \cite[Section~5]{KM}, while $1/\sqrt{12}=0.2886\ldots$.
+
+For Mahler's conjecture on the volume product $|K||K^\circ|$, results near the conjectured extremal bodies are known. Nazarov, Petrov, Ryabogin and Zvavitch \cite{NPRZ} proved that the cube is a strict local minimizer among origin-symmetric convex bodies in Banach--Mazur distance. Kim and Reisner \cite{KR} proved this for the simplex among all convex bodies, with linear stability, and Kim \cite{Kim} for all Hanner polytopes. Theorem~\ref{th:body} is a result of this type for the isotropic constant. Its neighborhood is explicit, and its stability constant does not depend on the dimension.
+
+Kipp \cite[Theorems 1.3 and 1.4]{Kipp} derived necessary conditions for symmetric polytopes that maximize the isotropic constant locally among symmetric bodies. In particular, an isotropic zonotope that is such a local maximizer and has a cubical zone must be a cube. Kipp points out that it was not known whether local maximizers as in these theorems exist \cite[p.~3]{Kipp}. In 2024 he remarked that in dimensions $n\ge3$ no local maximizers of the isotropic constant seemed to be known \cite[p.~25]{KippS}. A recent preprint of OpenAI \cite{OpenAI} proves that the simplex is one among all convex bodies. Theorem~\ref{th:body} shows that the cube is one among origin-symmetric convex bodies in every dimension $n\ge2$. It is also an example for Kipp's Theorem 1.4, since a cube in isotropic position is a zonotope and every zone of it is cubical. We compare the cube with every symmetric body in a neighborhood, without any assumptions on the faces.
+
+Fradelizi and Mar\'in Sola \cite[Proposition~5.1]{FMS} proved that the two forms of the conjecture are equivalent when each is stated in all dimensions. In \cite{Goel} we show that this remains true when the equality cases are included, and in \cite{GoelB} we bound the absolute value of the entropy difference to the cube without deciding its sign. We use neither result here.
+
+By a different method we show in the companion paper \cite{GoelH} that a single total variation radius, without a numerical value, works for bodies and densities in all dimensions. In \cite{GoelF} we prove the sharp bound at any distance from the cube when the sections perpendicular to one axis are parallelepipeds or ellipsoids with centers on one line, with a linear lower bound on the gap in the case of parallelepipeds. The curvature estimates of Section~\ref{sec:curvature} are used in \cite{GoelG} for bodies with a projection that is nearly uniform on a cube. In \cite{GoelI} we show that in high dimension a body can almost coincide with some parallelepiped and be almost disjoint from every parallelepiped with the same covariance matrix.
+
+\section{Choosing coordinates on the cube faces}\label{sec:fit}
+
+We prove a version of Theorem~\ref{th:body} that specifies the approximating parallelepiped. For a matrix $B$ let $\|B\|_\infty=\max_i\sum_j|B_{ij}|$.
+
+\begin{proposition}\label{prop:fit}
+Let $K=-K$ be a convex body in $\R^n$, $n\ge2$, and suppose
+\[
+ (1+t)^{-1}Q_n\subset K\subset Q_n,\qquad 0<t\le10^{-6}/n .
+\]
+There exists a matrix $A$ with $\|A-I\|_\infty\le32t$ such that, for $P=AQ_n$,
+\begin{equation}\label{eq:symdiff}
+ \frac{|K\triangle P|}{|P|}\le C G(K)
+\end{equation}
+with an absolute constant $C$. The matrix $A$ can be chosen to commute with every signed permutation preserving $K$.
+\end{proposition}
+
+The first variation on a face detects the curvature of the radial gauge, but vanishes on affine functions. We choose the linear map so that every face has zero mean error and zero weighted mean slopes. We will then use the curvature to control both the second-order terms and the volume of the symmetric difference.
+
+We interpret derivatives of Lipschitz functions almost everywhere. Write $k(x)=\|x\|_K$, so $\|x\|_\infty\le k(x)\le(1+t)\|x\|_\infty$. On the positive face $i$ let $\theta_i=1$, with the other coordinates $z=(z_j)_{j\ne i}$ uniform on $[-1,1]^{n-1}$. Write $\E$ for this expectation and put $W_j=1-z_j^2$.
+
+\begin{lemma}\label{lem:frame}
+With the assumptions of Proposition~\ref{prop:fit}, one can choose $A$ with the stated norm and symmetry properties so that $f(z)=k(A\theta)-1$ on each face satisfies
+\begin{equation}\label{eq:center}
+ \E f=0,\qquad \E W_j^2\partial_j f=0\quad(j\ne i),\qquad |f|\le34t .
+\end{equation}
+\end{lemma}
+
+
+The weights $W_j^2$ are the ones that appear when we integrate by parts in \eqref{eq:facehessian} below. To find $A$ we write $A=I+B$. The $i$-th row of $B$ is used to cancel the mean and the weighted slopes on face $i$. Every row influences all faces, so we obtain $B$ as a fixed point from Brouwer's theorem. The details are in Appendix~\ref{app:face}.
+
+\section{Curvature estimates on a face}\label{sec:curvature}
+
+
+The proof of Theorem~\ref{th:body} rests on an identity that is easy to see in one variable. If $z$ is uniform on $[-1,1]$ and $f$ is smooth, then two integrations by parts give
+\[
+ \E[(3z^2-1)f(z)]=\tfrac14\,\E[(1-z^2)^2f''(z)],
+\]
+and the right side is not negative when $f$ is convex. We need this in many variables, together with estimates in the opposite direction, in which the left side controls $f$ itself.
+
+In this section we use the uniform probability on $[-1,1]^m$ for arbitrary $m\ge1$. Put
+\[
+ W_i=1-z_i^2,\quad W=\operatorname{diag}(W_i),\quad
+ D=3|z|^2-m,\quad L(f)=\E[D f],\quad
+ \beta_i=\tfrac{15}{8}\E W_i^2\partial_i f .
+\]
+For smooth $f$, two integrations by parts give
+\begin{equation}\label{eq:facehessian}
+ H=W \nabla^2 f W,\qquad \E\tr H=4L(f),
+\end{equation}
+since $W_i^2$ and its first derivative vanish at the endpoints and $(W_i^2)''=4(3z_i^2-1)$. Here $\nabla^2 f$ denotes the Hessian. In particular $L(f)\ge0$ for smooth convex $f$. For general convex Lipschitz functions we pass to the limit on the $L(f)$ side of this identity using the approximation in Appendix~\ref{app:face}.
+
+\begin{lemma}\label{lem:facebounds}
+For every convex Lipschitz $f$ of oscillation at most $\delta$ one has
+\begin{equation}\label{eq:facesquare}
+ \E|W(\nabla f-\beta)|^2\le380\delta L(f),\qquad
+ \E|f-\E f-\beta\cdot z|^2\le1520\delta L(f).
+\end{equation}
+Moreover,
+\begin{equation}\label{eq:faceone}
+ \E|W(\nabla f-\beta)|+\E|f-\E f-\beta\cdot z|\le C L(f).
+\end{equation}
+Here $C$ is absolute and all vector norms inside expectations are Euclidean.
+\end{lemma}
+
+This lemma is the main tool of the paper. In the next section we use the bounds \eqref{eq:facesquare} for the terms of second order, and \eqref{eq:faceone} for the volume between the body and the parallelepiped. There the coordinates are such that $\E f=0$ and $\beta=0$. It is essential that no constant depends on the dimension $m$. For the proof in Appendix~\ref{app:face} we change variables so that the uniform law on the cube becomes a product of log-concave laws on the line, and we use a Poincar\'e inequality and a Cheeger type inequality for such products.
+
+\section{The radial comparison and sharpness}\label{sec:radial}
+
+Before the general proof we look at an example. Cut the corners off the cube and take, for $0<\epsilon<1/4$,
+\[
+ K_\epsilon=\{x\in Q_n:\textstyle\sum_i |x_i|\le n-\epsilon\},
+\]
+see Figure~\ref{fig:corners}. The corners fill the fraction $a=\epsilon^n/n!$ of the volume. Points near a corner are far from the origin, so the cube loses about the fraction $3a$ of its inertia $\int|x|^2\,dx$. By symmetry the covariance matrix of $K_\epsilon$ is still a multiple of the identity. The gap therefore depends only on the two lost fractions, and the loss of inertia is the larger one,
+\[
+ G(K_\epsilon)=(n+2)\log(1-a)-n\log(1-3a+O(\epsilon a))=(2n-2)a+O(n\epsilon a).
+\]
+In the general proof we compare the same two losses. After the change of coordinates of Section~\ref{sec:fit}, a ray that leaves the cube at the point $\theta$ leaves the body at $(1+f)^{-1}\theta$. The volume involves the power $n$ of this radius and the inertia the power $n+2$, and this is the reason for the functions $\phi_n$ and $\phi_{n+2}$ below. If $a$ and $q$ are the lost fractions of volume and inertia, we have to show that $q-(1+2/n)a$ is positive. The estimate \eqref{eq:facegap} says this on each face, with half of the first-order term as a lower bound.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x={(-6.544mm,-3.430mm)},y={(7.562mm,-2.968mm)},z={(0.000mm,8.912mm)},scale=1.75,line join=round,font=\small]
+\def\eps{0.6}
+\pgfmathsetmacro{\cc}{1-\eps}
+\filldraw[fill=grayopen!60!white,draw=ink] (1,-\cc,-1) -- (1,\cc,-1) -- (1,1,-\cc) -- (1,1,\cc) -- (1,\cc,1) -- (1,-\cc,1) -- (1,-1,\cc) -- (1,-1,-\cc) -- cycle;
+\filldraw[fill=grayopen!35!white,draw=ink] (-\cc,1,-1) -- (\cc,1,-1) -- (1,1,-\cc) -- (1,1,\cc) -- (\cc,1,1) -- (-\cc,1,1) -- (-1,1,\cc) -- (-1,1,-\cc) -- cycle;
+\filldraw[fill=grayopen!15!white,draw=ink] (-\cc,-1,1) -- (\cc,-1,1) -- (1,-\cc,1) -- (1,\cc,1) -- (\cc,1,1) -- (-\cc,1,1) -- (-1,\cc,1) -- (-1,-\cc,1) -- cycle;
+\foreach \sx/\sy/\sz in {1/1/1,1/-1/1,1/1/-1,-1/1/1}{
+  \filldraw[fill=bluefill,draw=ink] ({\sx*\cc},\sy,\sz) -- (\sx,{\sy*\cc},\sz) -- (\sx,\sy,{\sz*\cc}) -- cycle;
+}
+\foreach \sx/\sy/\sz in {1/1/1,1/-1/1,1/1/-1,-1/1/1}{
+  \draw[inkmuted,densely dotted,thick] (\sx,\sy,\sz) -- ({\sx*\cc},\sy,\sz) (\sx,\sy,\sz) -- (\sx,{\sy*\cc},\sz) (\sx,\sy,\sz) -- (\sx,\sy,{\sz*\cc});
+}
+\node[ink,anchor=north east,inner sep=1.5pt] at (1,{1-\eps/2},-1) {$\epsilon$};
+\end{tikzpicture}
+\caption{The body $K_\epsilon$ in dimension three. Each corner of the cube loses a small simplex whose three edges at the corner have length $\epsilon$, so the missing fraction of the volume is $\epsilon^3/6$. The drawing uses $\epsilon=0.6$ to make the cuts visible. As $\epsilon\to0$, these bodies show that the powers in our bounds are optimal in each fixed dimension.}
+\label{fig:corners}
+\end{figure}
+
+\begin{proof}[Proof of Proposition~\ref{prop:fit} and Theorem~\ref{th:body}]
+Take $A$ from Lemma~\ref{lem:frame} and put $K'=A^{-1}K$. On a given face use the notation of Lemma~\ref{lem:facebounds} with $m=n-1$. By \eqref{eq:center}, both $\E f$ and $\beta$ vanish. Set $\delta=68t$ so that $|f|,\operatorname{osc}f\le\delta$ and $n\delta\le68\cdot10^{-6}$. For $j>0$ define
+\[
+ \phi_j(y)=\frac{1-(1+y)^{-j}}j .
+\]
+For $|y|\le\delta$ we have
+\[
+ \phi'_{n+2}(y)\ge1-(n+3)\delta,\qquad \phi''_{n+2}(y)\ge-2(n+3),
+ \qquad 0\le \phi_n(y)-\phi_{n+2}(y)\le2y^2 .
+\]
+Indeed the difference is the oriented integral of $(2v+v^2)(1+v)^{-n-3}$ from zero to $y$, and $(1-\delta)^{-n-4}\le e^{2(n+4)\delta}<1.01$.
+
+Apply \eqref{eq:facehessian} to $\phi_{n+2}(f)$ and use the chain rule. For convex smooth $f$ this gives
+\[
+ \E[D \phi_{n+2}(f)]\ge [1-(n+3)\delta]L(f)-\tfrac{n+3}{2}\E|W\nabla f|^2 .
+\]
+It holds also for the original $f$ by the approximation at the end of Appendix~\ref{app:face}, since this inequality only requires convergence of the values and first derivatives. Using \eqref{eq:facesquare} now gives
+\begin{equation}\label{eq:facegap}
+ \begin{aligned}
+ &\E[D \phi_{n+2}(f)]-(n+2)\E[\phi_n(f)-\phi_{n+2}(f)]\\
+ &\qquad\ge [1-191(n+3)\delta-3040(n+2)\delta]L(f)
+ \ge \tfrac12 L(f) .
+ \end{aligned}
+\end{equation}
+The last inequality uses $n+3\le 5n/2$ and $n+2\le2n$.
+
+From now on $\E$ also averages over a uniformly chosen face. Let $\bar L$ be the average of $L(f)$ over faces. Write
+\[
+ a=1-\frac{|K'|}{|Q_n|},\qquad
+ q=1-\frac{\int_{K'} |x|^2\,dx}{\int_{Q_n} |x|^2\,dx}.
+\]
+Both quantities may be negative. The point $r\theta$ is uniform in $Q_n$ if $r$ is independent with density $nr^{n-1}$ on $(0,1)$, by the Jacobian on each face cone. The boundary of $K'$ on this ray is at $r=(1+f)^{-1}$. Since $3|\theta|^2=n+2+D$ and the mean squared radius of $Q_n$ is $n/3$, integration in $r$ gives
+\[
+ a=n\E \phi_n(f),\qquad q=\E[(n+2+D)\phi_{n+2}(f)] .
+\]
+The average left side of \eqref{eq:facegap} is $q-(1+2/n)a$. Hence by scalar convexity,
+\[
+ 1-q\le1-(1+2/n)a-\bar L/2\le(1-a)^{1+2/n}-\bar L/2 .
+\]
+We have $3\tr\Cov(U_{K'})/n=(1-q)/(1-a)$. The arithmetic-geometric mean inequality on the eigenvalues and $-\log(1-x)\ge x$ give
+\[
+ G(K)=G(K')\ge n\log\frac{(1-a)^{1+2/n}}{1-q}
+ \ge\frac{n\bar L}{2(1-a)^{1+2/n}} .
+\]
+Here $1-a=\E(1+f)^{-n}$ is bounded above and below by absolute positive constants. By \eqref{eq:faceone},
+\[
+ \frac{|K\triangle P|}{|P|}
+ =\frac{|K'\triangle Q_n|}{|Q_n|}
+ =\E\left|(1+f)^{-n}-1\right|\le2n\E|f|\lesssim n\bar L .
+\]
+This proves the proposition. Since $\TV(U_K,U_P)=1-|K\cap P|/\max(|K|,|P|)$, it also proves the theorem after the initial change of variables in the definition of $\BM$, with $t=10^{-6}/n$ in Proposition~\ref{prop:fit}. If $G(K)=0$, the symmetric difference has zero volume, so the two convex bodies coincide. The converse follows by linear invariance.
+\end{proof}
+
+The proof of Proposition~\ref{prop:sharp} is in Appendix~\ref{app:sharp}. The optimal powers and the factor $n$ come from the bodies $K_\epsilon$ above. For the lower bound in terms of the Banach--Mazur distance we show that a convex body that nearly fills the cube in volume must come close to every corner.
+
+\section{A radial comparison from two levels}
+
+We now prepare the passage from densities to bodies. Ball's construction attaches to a density a convex body whose radius in each direction is given by a moment of the density along the ray. In dimension $N$ we take the exponent $p=N+2$, because then the integrals of $xx^{\mathsf T}$ over the body and against the density $w$ are the same.
+
+The next lemma assumes only that two level sets are close to each other, not that they are close to a cube. It will be used in dimension $2n$ to retain information on the density when we pass to a uniform measure.
+
+\begin{lemma}\label{lem:ball}
+Let $N\ge2$, $p=N+2$, and let $Y$ have an even log-concave density $w/Z$ in $\R^N$, with $w=e^{-V}$, $V:\R^N\to[0,+\infty]$ closed convex, $V(0)=0$ and $Z=\int w$. We set $Vw=0$ where $w=0$. Write $K_u=\{V\le u\}$. Suppose
+\[
+ 0<s\le\frac1{16p},\qquad 0<h\le\frac1{32p},
+ \qquad K_1\subset(1+h)K_s.
+\]
+The radial function
+\[
+ \rho_L(\theta)^p=p\int_0^\infty r^{p-1}w(r\theta)\,dr
+ \qquad (|\theta|=1)
+\]
+defines a symmetric convex body satisfying
+\begin{equation}\label{eq:ballfit}
+ e^{-s/p}K_s\subset L\subset(1+2h)K_1,\qquad
+ p(|L|-Z)\le 2\int Vw .
+\end{equation}
+In particular
+\begin{equation}\label{eq:ballgap}
+ G(Y)=G(L)+2\E V(Y)-p\log(|L|/Z)\ge G(L),
+\end{equation}
+strictly unless $Y$ is uniform on a symmetric convex body.
+\end{lemma}
+
+We prove Lemma~\ref{lem:ball} in Appendix~\ref{app:ball}. The volume of $L$ can exceed the mass $Z$, and by itself this would make $G(L)$ larger than $G(Y)$. The second inequality in \eqref{eq:ballfit} bounds $p(|L|-Z)$ by $2\int Vw$. Since the mean of $V$ is a part of the entropy of $Y$, this absorbs the excess, and we obtain $G(Y)\ge G(L)$ in \eqref{eq:ballgap}.
+
+\section{Linear stability for densities}\label{sec:density}
+
+We prove Theorem~\ref{th:density}. The point of adding an independent cube of the same dimension is that its section volumes detect deviations of the density. We will recover a uniform approximation in the original space from an estimate on these volumes.
+
+We pair $X$ with an independent uniform point of $Q_n$ and form the moment body $L$ of the pair in $\R^{2n}$, which is close to a cube. Over a point $y\in\R^n$ the section of $L$ is a cube $a(y)Q_n$. When $X$ is uniform on a parallelepiped, all these sections are equal, so fluctuations of $a(y)$ measure how far $X$ is from a uniform law. Proposition~\ref{prop:fit} controls them by $G(L)$, and therefore by $G(X)$.
+
+\subsection{A product in twice the dimension}
+Both sides of the claim are invariant under invertible linear maps, so we may assume that $T=I$ in the hypothesis. Write $w=e^{-V}$ with $V(0)=0$, $Z=\int w$, and take $X$ of density $w/Z$. Put
+\[
+ \tau=10^{-6}/n,\qquad \eta=\tau/32,\qquad s=10^{-7}/n,\qquad p=2n+2.
+\]
+For $K_t=\{V\le t\}$ we have $Q_n/(1+\eta)\subset K_s\subset K_1\subset Q_n$. Let $Y=(X,U_{Q_n})$ with the second block independent. Its unnormalized density is $w(x)\one_{Q_n}(z)$, with integral $2^n Z$ and level sets $K_t\times Q_n$. Apply Lemma~\ref{lem:ball} in dimension $2n$, using $s\le1/(16p)$ and $\eta\le1/(32p)$. The resulting moment body $L$ satisfies
+\begin{equation}\label{eq:productcubes}
+ \alpha Q_{2n}\subset L\subset(1+2\eta) Q_{2n},
+ \qquad \alpha=e^{-s/p}/(1+\eta).
+\end{equation}
+Set $B=|L|/2^n$. By the second moment identity and the entropy comparison in Lemma~\ref{lem:ball},
+\begin{equation}\label{eq:productgap}
+ G(X)=G(Y)=G(L)+2\Delta,\qquad
+ \Delta=\E V(X)-\tfrac p2\log(B/Z)\ge0 .
+\end{equation}
+Here the independent uniform cube has gap zero. Also $B\le C Z$ by \eqref{eq:productcubes} and $Z\ge e^{-s}|K_s|$.
+
+The logarithm of the ratio of the dilations in \eqref{eq:productcubes} is at most $s/p+3\eta<\tau/4<\log(1+\tau/2)$. Apply Proposition~\ref{prop:fit} to $L/(1+2\eta)$ with $t=\tau/2$. The signed permutations of the last $n$ coordinates preserve $L$. A linear map commuting with them is block diagonal with scalar second block, by reflections and permutations. Restoring scale, we obtain a centered parallelepiped $P$ in $\R^n$ and a positive number $b$ such that
+\[
+ |L\triangle(P\times b Q_n)|\lesssim |P|(2b)^n G(L),
+ \qquad |\log b^n|\le1/10 .
+\]
+Indeed the matrix in the proposition differs from the identity by at most $16\tau$ in the induced infinity norm before restoring scale. In particular $|P|b^n\asymp B$, by comparing its image of $Q_{2n}$ with the dilations by $1\pm16\tau$.
+
+Let $M$ be the horizontal projection of $L$. At $y\in M$ the vertical section is $a(y)Q_n$, since the radial integral defining the gauge depends on the vertical vector only through its maximum norm. The function $a$ is even and concave on $M$ and $a(0)=1$, so it is positive in the interior and nonincreasing along rays. Extend it by zero off $M$. In this notation
+\begin{equation}\label{eq:sectionvariation}
+ B=\int a(y)^n\,dy,\qquad
+ E_0=\int|a(y)^n-b^n\one_P(y)|\,dy\lesssim B G(L) .
+\end{equation}
+
+\subsection{Recovering the density}
+By \eqref{eq:productgap} the gap of $X$ is the sum of two nonnegative parts, and it remains to see that together they control $d(X)$. The first part $G(L)$ controls the volumes $(2a(y))^n$ of the cube sections by \eqref{eq:sectionvariation}. On average they are close to the constant $(2b)^n$ on $P$ and to zero outside. The second part $\Delta$, together with the first, controls how much $V(x)$ exceeds an average of $V$ along the segment from the origin to $x$, where the average is taken in exponential form. In Appendix~\ref{app:density} we recover the density of $X$ from the heights by a radial change of variables, and we show that the total variation distance between the law of $X$ and the uniform law on $P/b$ is at most a constant times $G(L)+\Delta$. This proves Theorem~\ref{th:density}.
+
+\section{An upper bound from total variation}\label{sec:tvupper}
+
+The factor $n$ in the upper bound has two sources. The first is the tail of the density. On each ray we compare the part of the potential above the level one with a gamma variable, whose mean is $n$. The second is the covariance. In coordinates in which the cube has covariance identity, its points have squared norm up to $3n$, so a missing mass $\delta$ can lower the trace of the covariance by $3n\delta$.
+
+\begin{proof}[Proof of Theorem~\ref{th:upper}]
+Let $f$ denote the density of $X$. Choose a centered parallelepiped $P$ with $\delta=\TV(X,U_P)<1/(3n)$, and use coordinates in which $P$ is the cube of covariance identity. Set
+\[
+ g=\one_P/|P|,\qquad V(x)=-\log(|P|f(x)).
+\]
+Since $f(0)\ge(1-\delta)/|P|$ by the mass of $P$ and even log concavity, $V(0)<1$. We claim
+\[
+ \E[(V(X)-1)_+]\le n\Prb(V(X)>1).
+\]
+Fix a direction $\theta$ and let $r(t)$ denote the radius of the sublevel $\{V\le 1+t\}$ on this ray for $t\ge0$. These radii are positive and finite by integrability and log concavity. The function $r$ is nondecreasing and concave by convexity of $V$, and locally Lipschitz up to zero since the threshold starts above the minimum. Under $x\mapsto V(x)-1$, the radial measure with density $v^{n-1}f(v\theta)$ on the part where $V>1$ is sent to a measure of density
+\[
+ |P|^{-1}e^{-1-t}r(t)^{n-1}r'(t),\qquad t>0 .
+\]
+This follows by differentiating $r(t)^n/n$ and multiplying by the density. The formula includes rays where the radius becomes constant. The ratio to the gamma density proportional to $e^{-t}t^{n-1}$ is nonincreasing, since $r(t)/t$ and $r'(t)$ are nonincreasing. Its covariance with $t$ under the gamma law is nonpositive. Hence the conditional mean on each ray of positive tail mass is at most $n$, proving the claim by integration.
+
+On $0<V\le1$ we have $fV\le|g-f|$ inside $P$ by $e^u-1\ge u$, and also outside $P$. On $V>1$ we have $f\le|g-f|$. Thus
+\[
+ h(X)-\log|P|=\E V(X)\le (n+1)\int|g-f|=2(n+1)\delta .
+\]
+Since $(g-f)_+$ is supported on $P$, the matrix $M=\int xx^{\mathsf T}(g-f)_+\,dx$ has trace at most $3n\delta$. Evenness gives $\Cov(X)\succeq I-M$, and $\det(I-M)\ge1-\tr M$. Using $2\log|P|=n\log12$ and taking $\delta$ down to $d(X)$ gives
+\[
+ G(X)\le(4n+4)d(X)-\log(1-3n d(X)).
+\]
+For $d(X)\le1/(6n)$ use $-\log(1-v)\le2v$ on $[0,1/2]$ to get $G(X)\le12n d(X)$ for $n\ge2$.
+\end{proof}
+
+\section{A total variation neighborhood and weak convergence}
+
+Corollary~\ref{cor:near} says that a law close to the uniform law on a parallelepiped in total variation satisfies the hypothesis of Theorem~\ref{th:density}. We may take the parallelepiped to be the cube. The density is then close to a constant on most of the cube, and by log-concavity its maximum, which is its value at the origin, is not much larger. So the superlevel set $K_s$ comes close to every corner, and by convexity it contains a slightly smaller cube. If the larger set $K_1$ had a point well outside the cube, then by convexity the density would put too much mass outside. The estimates are in Appendix~\ref{app:density}, together with the statement on weak convergence.
+
+\section{Sharp local bounds in quadratic transport distance}\label{sec:transport}
+
+For probability laws with finite second moments let
+$W_2(Y,Z)^2=\inf \E|Y-Z|^2$, where the infimum is over couplings and the norm is Euclidean. We use the total squared cost in dimension $n$. Write $U=U_{Q_n}$ and set
+\[
+ \mathcal W(X)=\inf_{O\in\mathrm O(n)} W_2(X,\sqrt3\,O U),\qquad
+ \Phi_n(v)=
+ \begin{cases}
+ v^{1+2/n},& n\ge3,\\
+ v^2\log(e+1/v),& n=2
+ \end{cases}
+ \quad(v>0),\qquad \Phi_n(0)=0 .
+\]
+The reference cubes in $\mathcal W(X)$ have covariance identity.
+
+\begin{theorem}\label{th:transport}
+Let $X$ have an even log-concave density in $\R^n$, $n\ge2$, with covariance identity. For an absolute constant $C$,
+\begin{equation}\label{eq:transTV}
+ d(X)<\frac1{64n^2}\quad\Longrightarrow\quad
+ \mathcal W(X)^2\le C\Phi_n(d(X)).
+\end{equation}
+In the total variation neighborhood $d(X)<(s/16)(\eta/8)^n$ of Corollary~\ref{cor:near}, with $s=10^{-7}/n$ and $\eta=10^{-6}/(32n)$, we also have
+\begin{equation}\label{eq:transG}
+ \mathcal W(X)^2\le C\Phi_n(G(X)).
+\end{equation}
+For each fixed $n$ neither right side can be replaced by a smaller order as its argument tends to zero, even for uniform laws on origin-symmetric convex bodies. In particular the logarithm in dimension two is necessary.
+\end{theorem}
+
+Thus in this neighborhood $G(X)\gtrsim \mathcal W(X)^{2n/(n+2)}$ for $n\ge3$. In dimension two we obtain $G(X)\gtrsim \mathcal W(X)/\sqrt{\log(e+1/\mathcal W(X))}$ for small positive $\mathcal W(X)$. The latter follows by monotonicity of $\Phi_2$ and $\Phi_2(v/\sqrt{\log(e+1/v)})\asymp v^2$ as $v\downarrow0$.
+
+The exponent $1+2/n$ can be read off from a cut corner. A corner of size $\epsilon$ has mass of order $\epsilon^n$, and this mass has to move over a distance of order $\epsilon$. The squared cost is of order $\epsilon^{n+2}$, which is the power $1+2/n$ of the mass. In the plane the points at every distance $r$ between $\epsilon$ and one also have to move, by about $\epsilon^2/r$. All these scales contribute equally, and this produces the logarithm.
+
+The proof is in Appendix~\ref{app:transport}. We first return the mass outside the cube to the cube, at a cost of smaller order. We then bound the transport distance on the cube by an integral along the Neumann heat flow. For short times we use only the total mass that has to be moved, and for longer times the decay of the heat kernel. Finally we return to coordinates with identity covariance, and we show for the bodies $K_\epsilon$ that a rotation of the cube can improve the cost at most by a constant factor in each fixed dimension.
+
+\section{Discussion}\label{sec:discussion}
+
+The radius in Theorem~\ref{th:body} is of order $1/n$. The total variation radius of \cite{GoelH} gives a Banach--Mazur radius of the same order, since $\BM(K,Q_n)\le1+\delta/n$ implies $d(K)\le\delta$ for every $\delta>0$. At a fixed Banach--Mazur distance from the cube, by contrast, a body can miss almost all of the volume of the cube when $n$ is large. For small fixed $a>0$ the body
+\[
+ \{x\in Q_n:|x_i+x_{i+1}|\le2-a,\ 1\le i<n\}
+\]
+still contains $(1-a/2)Q_n$, but its share of the volume of the cube decays exponentially in $n$. Even so, its gap is positive and at least an absolute constant times $na^2$ \cite{GoelT}. We expect the gap to be positive for all bodies within some fixed distance of the cube, except for the parallelepipeds.
+
+\begin{conjecture}\label{conj:bm}
+There is an absolute constant $\lambda_0>1$ such that for every $n\ge2$ every convex body $K=-K$ in $\R^n$ with $\BM(K,Q_n)\le\lambda_0$ satisfies $L_K\le1/\sqrt{12}$, with equality only for parallelepipeds.
+\end{conjecture}
+
+Our bounds also suggest a stronger form of the slicing conjecture itself, in which the distance to the parallelepipeds enters linearly at every scale.
+
+\begin{conjecture}\label{conj:linear}
+There is an absolute constant $c>0$ such that $G(X)\ge c\,d(X)$ for every $n\ge1$ and every random vector $X$ in $\R^n$ with an even log-concave density.
+\end{conjecture}
+
+Conjecture~\ref{conj:linear} contains both forms of the sharp slicing conjecture together with their equality cases. We know it near the parallelepipeds in every dimension \cite{GoelH}. We also know it at any distance for bodies whose sections perpendicular to one axis are parallelepipeds with centers on one line \cite{GoelF}.
+
+In each dimension the space of symmetric convex bodies modulo linear maps is compact, and the isotropic constant is continuous on it. The maximum is therefore attained, and every global maximizer is also a local one. If the cube were the only local maximizer, the sharp slicing conjecture \eqref{eq:slicing} would follow.
+
+For the volume product in Mahler's conjecture the cube is not the only local minimizer when $n\ge3$, since all Hanner polytopes are local minimizers \cite{Kim}. We do not know whether something similar happens here.
+
+\begin{question}\label{q:other}
+Let $n\ge3$. Is there an origin-symmetric convex body in $\R^n$, other than a parallelepiped, at which the isotropic constant has a local maximum among origin-symmetric convex bodies? In particular, is the cross-polytope such a body for some $n\ge3$?
+\end{question}
+
+By a theorem of Kipp \cite[Theorem~1.3]{Kipp} the cross-polytope is the only candidate among symmetric polytopes with a simplicial vertex. For general bodies Kipp \cite[Corollary~6.4]{KippS} proves a necessary condition. If $K$ is such a local maximizer, then the support functions of the origin-symmetric Minkowski summands of the polar body $K^\circ$ span a space of dimension at most $n(n+1)/2$.
+
+For the cubes with cut corners $K_\epsilon$ in Section~\ref{sec:radial} the gap is about $(2n-2)\epsilon^n/n!$ for small $\epsilon$, while the distance to the parallelepipeds is at most $\epsilon^n/n!$. We do not know the best constant in the lower bound.
+
+\begin{question}\label{q:constant}
+What is the largest constant $c_n$ such that $G(K)\ge(c_n-o(1))\,d(K)$ as $d(K)\to0$ among origin-symmetric convex bodies in $\R^n$, and which bodies attain it in the limit?
+\end{question}
+
+Theorem~\ref{th:transport} is sharp in each fixed dimension, but the constants in our examples depend on $n$. We do not know whether the bound $C\Phi_n(d)$ still has the right order when the dimension grows and, at the same time, $d$ tends to zero.
+
+\appendix
+
+\section{Coordinates and estimates on the cube faces}\label{app:face}
+
+\subsection{The choice of coordinates}
+We keep the notation of Section~\ref{sec:fit}.
+
+\begin{proof}[Proof of Lemma~\ref{lem:frame}]
+Write $A=I+B$ with $\|B\|_\infty\le32t$. This ensures invertibility and the bound on $|f|$. For a given $B$ define on the positive face $i$
+\[
+ b(z)=k(A\theta)-(A\theta)_i .
+\]
+The function $b$ is convex and Lipschitz, with
+$0\le b\le(1+t)(1+32t)-(1-32t)\le66t$.
+When $\|z\|_\infty\le1-64t$ the positive coordinate $(A\theta)_i$ attains $\|A\theta\|_\infty$, so $b\le2t$.
+
+For any convex Lipschitz function $g$ on this face,
+\begin{equation}\label{eq:slopes}
+ \sum_j W_j|\partial_j g|\le 2\operatorname{osc} g\quad\text{a.e.}
+\end{equation}
+Indeed at a differentiability point move by $W_j\operatorname{sgn}(\partial_j g)/2$ simultaneously in every free coordinate and use the supporting plane inequality. This is possible since $W_j/2\le1-|z_j|$. For $g=b$ the sum is thus at most $132t$. On $\|z\|_\infty\le1-128t$ it is at most $8t$, by moving instead by $W_j\operatorname{sgn}(\partial_j b)/4$ and staying in the region where $b\le2t$. The excluded strip has probability at most $128nt$.
+
+Define the new row $i$ by
+\[
+ B'_{ii}=-\E b,\qquad B'_{ij}=-\frac{15}{8}\E W_j^2\partial_j b\quad(j\ne i).
+\]
+Its absolute row sum is at most
+\[
+ 2t+66t(128nt)+\tfrac{15}{8}\big(8t+132t(128nt)\big)<32t .
+\]
+This update is continuous since $\E W_j^2\partial_j b=4\E z_j W_j b$ by integration by parts. It commutes with conjugation by signed permutations preserving $K$. Indeed permutations relabel the faces and the free coordinates. Under a sign change with signs $\sigma_j$ the new argument on face $i$ has coordinates $\sigma_i\sigma_j z_j$, using evenness to return to the positive face. Thus the diagonal updates are unchanged and each off-diagonal update acquires the factor $\sigma_i\sigma_j$. The same calculation applies to the combined signed permutation, using invariance of $k$ under that permutation.
+
+Restrict the closed matrix ball to the subspace commuting with the group. Brouwer's theorem gives a fixed point. Since $f=b+B_{ii}+\sum_{j\ne i}B_{ij}z_j$ and $\E W_j^2=8/15$, the two cancellations follow. Negative faces follow by evenness.
+\end{proof}
+
+We turn to Lemma~\ref{lem:facebounds} and keep the notation of Section~\ref{sec:curvature}.
+
+\subsection{Product estimates}
+Use coordinates $u_i=\operatorname{arctanh}z_i$. Then $\nabla_u f=W\nabla_z f$, and the law of $u$ is the product of densities $r(v)=1/(2\cosh^2 v)$. Weighting by $W_i^2/\E W_i^2$ changes just one density to a multiple of $\cosh^{-6}v$. For either product probability $\nu$ we use a variance inequality and, when zero is a median, an absolute deviation inequality.
+\begin{equation}\label{eq:facecheeger}
+ \Var_\nu F\le4\int|\nabla_u F|^2\,d\nu,\qquad
+ \int |F|\,d\nu\le5\int|\nabla_u F|\,d\nu
+.
+\end{equation}
+We give the details for bounded Lipschitz functions.
+
+For either one-dimensional density $\rho$, the ratio $\int_v^\infty\rho/\rho(v)$ is at most one for $v\ge0$. For $r$ the ratio is $1/(1+\tanh v)$ and increasing the exponent to six reduces it. Integrating the derivative of $g^2$ for $g=F-F(0)$ on the two half-lines and using Fubini gives $\int g^2\rho\le2\int|gg'|\rho$. Cauchy--Schwarz gives the variance bound in one dimension. Tensorization by conditional variance proves the first estimate.
+
+For the second we follow Ledoux's semigroup approach to Buser's inequality \cite{LedouxA,LedouxB}. Write $d\nu\propto e^{-U}du$ and let $P_a$ be the symmetric diffusion semigroup of $\Delta-\nabla U\cdot\nabla$. The drift is smooth, bounded in each fixed dimension and globally Lipschitz. The derivative of the diffusion flow driven by the same Brownian motion contracts, since its variational equation has coefficient $-\nabla^2 U\preceq0$. Hence $|\nabla P_a g|^2\le P_a|\nabla g|^2$. Differentiating $P_v[(P_{a-v}g)^2]$ and integrating gives
+\[
+ 2a|\nabla P_a g|^2\le P_a(g^2)-(P_a g)^2 .
+\]
+For $|g|\le1$ integrate $\int\nabla F\cdot\nabla P_v g\,d\nu$ from zero to $a$. The resulting dual bound is
+\[
+ \|F-P_a F\|_{L^1(\nu)}\le\sqrt{2a}\int|\nabla F|\,d\nu .
+\]
+For smooth bounded $g$ this is direct, and the general case follows by approximation. For an indicator of probability $b$, the left side equals twice its pairing with $(I-P_a)$ applied to it. This is at least $2(1-e^{-a/4})b(1-b)$ by the first estimate of \eqref{eq:facecheeger} along the flow.
+
+For $F\ge0$ with $\nu(F>0)\le1/2$, apply the dual bound to $\min(1,(F-v)_+/\epsilon)$ and integrate in $v>0$. The integrated gradient cost is at most $\int|\nabla F|\,d\nu$. As $\epsilon\downarrow0$ the truncations converge to the respective indicators. Fatou's lemma and the indicator lower bound give
+\[
+ (1-e^{-a/4})\int F\,d\nu\le\sqrt{2a}\int|\nabla F|\,d\nu .
+\]
+Take $a=4$ and use the two parts of a function with median zero separately to prove \eqref{eq:facecheeger}.
+
+\subsection{The quadratic and linear bounds}
+\begin{proof}[Proof of Lemma~\ref{lem:facebounds}]
+First suppose $f$ is smooth on the closed cube. Let $\mu_i$ be a median of $g_i=\partial_i f$ under the probability weighted by $W_i^2/\E W_i^2$. By \eqref{eq:slopes},
+\[
+ \sum_i|\mu_i|\le \tfrac{30}{8}\E\sum_i W_i^2 |g_i|\le \tfrac{15}{2}\delta .
+\]
+Under the same weighted law, $(g_i-\mu_i)|g_i-\mu_i|$ has median zero. Its gradient in $u$ has length $2|g_i-\mu_i||H_{i:}|/W_i$, where $H_{i:}$ is row $i$ of $H$. Multiply the absolute deviation estimate of \eqref{eq:facecheeger} by $\E W_i^2$ and sum to obtain
+\[
+ \E\sum_i W_i^2(g_i-\mu_i)^2
+ \le10\E\sum_i |W_i(g_i-\mu_i)|\,|H_{i:}|
+ \le95\delta\,\E\tr H=380\delta L(f).
+\]
+Indeed the sum of $|W_i(g_i-\mu_i)|$ is at most $(2+15/2)\delta$, and each row norm is bounded by the trace since $H\succeq0$. The weighted means $\beta_i$ minimize the left side among constants. Applying the variance estimate to $f-\beta\cdot z$ gives \eqref{eq:facesquare}.
+
+\medskip
+\noindent\textit{The linear bounds.}
+To avoid a dimension factor when summing the absolute deviations of the derivatives we divide their signed squares by a common length. We also modify the weights near the endpoints to control derivatives of this length.
+
+Fix $\gamma=1/1000$ and set $a_i=\min(1,W_i/\gamma)$. If $F$ is bounded and Lipschitz and has median zero under the probability with weight $a_i^2/\E a_i^2$, then
+\begin{equation}\label{eq:faceclip}
+ \E a_i^2|F|\le10\E a_i^2|\nabla_u F|.
+\end{equation}
+Indeed only the $i$-th marginal of the original product in $u$ changes. Its new upper tail divided by its density is at most one on the positive half-line since the weight decreases there. For the original marginal the ratio is at least $1/2$. Matching upper tail probabilities thus gives an increasing transport from the original marginal to the new one with derivative at most two, also on the negative half-line by reflection. Pulling back to the original product proves \eqref{eq:faceclip} by \eqref{eq:facecheeger}.
+
+Let $\ell_i$ be a median of $\partial_i f$ for this new weight. For $\epsilon>0$ write
+\[
+ v_i=\partial_i f-\ell_i,\qquad q_i=a_i v_i,\qquad
+ R=(\epsilon^2+|q|^2)^{1/2},\qquad A_i=q_i^2/R .
+\]
+In the $u$ coordinates,
+\[
+ \partial_{u_j}q_i=S_{ij}+\one_{\{i=j\}} b_i q_i,\qquad
+ S_{ij}=(a_i/W_i)H_{ij},\qquad b_i=-2z_i\one_{\{W_i<\gamma\}}
+\]
+almost everywhere. The Frobenius norm of the matrix $(S_{ij})$ satisfies
+$\|S\|_{\mathrm F}\le\gamma^{-1}\tr H$. In particular
+\[
+ |\nabla_u R|\le\gamma^{-1}\tr H+2\sum_i\one_{\{W_i<\gamma\}}A_i .
+\]
+Apply \eqref{eq:faceclip} to $v_i|v_i|/R$, which has median zero by its sign and is bounded Lipschitz for each $\epsilon>0$. After multiplying out the derivative, Cauchy--Schwarz on the rows gives
+\begin{align}
+ \E\sum_i A_i
+ &\le10\E\left[2\sum_i \frac{|q_i|}{R}|S_{i:}|+
+                 \frac{|q|^2}{R^2}|\nabla_u R|\right] \notag\\
+ &\le30\gamma^{-1}\E\tr H+20\E\sum_i\one_{\{W_i<\gamma\}} A_i .
+ \label{eq:faceerror}
+\end{align}
+
+To absorb the last term we use the sign of the weight derivative. Its contribution to $\operatorname{sgn}(u_i)\partial_{u_i} A_i$ equals
+\[
+ \operatorname{sgn}(u_i)b_i A_i(2-q_i^2/R^2)\le0 .
+\]
+Hence with $S_{:i}$ denoting column $i$,
+\[
+ \operatorname{sgn}(u_i)\partial_{u_i} A_i
+ \le B_i:=2|q_i||S_{ii}|/R+(q_i^2/R^2)|S_{:i}|,\qquad
+ \sum_i B_i\le3\gamma^{-1}\tr H.
+\]
+We claim
+\begin{equation}\label{eq:faceouter}
+ \E[\one_{\{W_i<\gamma\}}A_i]\le4\gamma\,\E A_i+\E B_i .
+\end{equation}
+Fix the other coordinates. For $v=u_i>0$ with $\cosh^{-2}v<\gamma$, use
+$A_i(v)\le A_i(t)+\int_t^v B_i(x)\,dx$.
+Average $t$ under $r$ restricted to $[0,\operatorname{arctanh}(1/2)]$, an interval of probability $1/4$. The positive tail in $v$ has probability $(1-\sqrt{1-\gamma})/2\le\gamma$. Thus the first term costs at most $4\gamma$ times the integral of $A_i$ on that interval. For the second use Fubini and $\int_x^\infty r\le r(x)$ for $x\ge0$. The same argument applies to the negative half-line. Adding the two bounds proves \eqref{eq:faceouter}, since they use disjoint parts of the integrals.
+
+By \eqref{eq:faceerror} and \eqref{eq:faceouter},
+\[
+ (1-80\gamma)\E\sum_i A_i\le90\gamma^{-1}\E\tr H.
+\]
+Let $\epsilon\downarrow0$ to obtain $\E|q|\lesssim L(f)$. Since $W_i\le a_i$, the same holds for $\E|Wv|$. Also $|\beta-\ell|\le(15/8)\E|W^2v|\le(15/8)\E|Wv|$. This proves the gradient estimate in \eqref{eq:faceone}. Use the second bound in \eqref{eq:facecheeger} for $f-\beta\cdot z$ minus its median, then replace the median by the mean at a cost of at most two.
+
+For a convex Lipschitz $f$, contract the argument slightly toward zero and mollify inside the original cube. The resulting smooth convex functions have no larger oscillation and a common Lipschitz bound. They converge uniformly and their gradients converge at differentiability points of $f$. Thus the estimates with weighted means pass to the limit by dominated convergence.
+\end{proof}
+
+\section{Sharpness of the bounds}\label{app:sharp}
+
+We use the overlap formula $\TV(U_K,U_P)=1-|K\cap P|/\max(|K|,|P|)$ from Section~\ref{sec:radial}.
+
+\begin{proof}[Proof of Proposition~\ref{prop:sharp}]
+First suppose $d(K)^{1/n}<1/16$. Take a centered parallelepiped $P$ with $r=\TV(U_K,U_P)^{1/n}<1/16$ and transform $P$ to $Q_n$. We may assume $r>0$ since otherwise the bodies coincide. By the overlap formula,
+\[
+ |Q_n\setminus K|\le r^n |Q_n|,\qquad
+ |K\setminus Q_n|\le \frac{r^n}{1-r^n}|Q_n| .
+\]
+For every vertex its inner box of side $2r'$ meets $K$ whenever $r<r'<1/2$. Testing each linear functional at a point in the box of a maximizing vertex and letting $r'\downarrow r$ gives $(1-2r)Q_n\subset K$.
+
+If some point of $K$ has a coordinate above $1+4r$, its midpoints with the part of $(1-2r)Q_n$ having that coordinate at least $1-4r$ lie in $K\setminus Q_n$. Their volume divided by $|Q_n|$ is $2^{-n}r(1-2r)^{n-1}>2r^n$, since $(1-2r)/(2r)>7$ and $n\ge2$. This contradicts the second volume bound. Hence $K\subset(1+4r)Q_n$ by symmetry and $\tau\le 6r/(1-2r)\le8r$. Passing to the infimum gives $d(K)\ge(\tau/8)^n$. This bound holds also when $d(K)^{1/n}\ge1/16$ since $\tau\le10^{-6}/n$. Apply Theorem~\ref{th:body}.
+
+For sharpness let $0<\epsilon<1/4$ and take
+\[
+ K_\epsilon=\{x\in Q_n:\textstyle\sum_i |x_i|\le n-\epsilon\}.
+\]
+The removed fraction is $a=\epsilon^n/n!$ by the $2^n$ corner simplices. The removed fraction of inertia is $3a(1+O(\epsilon))$, since all absolute coordinates there are at least $1-\epsilon$. Covariance is scalar by sign and permutation invariance, so
+\[
+ G(K_\epsilon)=(n+2)\log(1-a)-n\log(1-3a(1+O(\epsilon)))
+ =(2n-2)a+O(n\epsilon a)
+\]
+with absolute error constants. We have $d(K_\epsilon)\le a$ and $\tau_\epsilon=\BM(K_\epsilon,Q_n)-1\le\epsilon/(n-\epsilon)$. For each fixed $n$ the examples eventually satisfy the hypotheses of Corollary~\ref{cor:near}. Its upper bound and the asymptotic give $d(K_\epsilon)\gtrsim a$ for small $\epsilon$. This proves the linear powers are optimal, and taking $\epsilon\downarrow0$ in each dimension shows the necessity of a factor of order at least $n$ in the upper bound.
+
+Finally $\tau_\epsilon\ge\epsilon/(3n)$. Take any $s>0$ with $K_\epsilon\subset P\subset(1+s)K_\epsilon$, where $P$ is a centered parallelepiped. We may suppose $s<1/10$. Write
+$P=\{x:|a_i\cdot x|\le1,\ 1\le i\le n\}$.
+Since $(1+2s)e_j\notin P$, some row $v$ has $|v_j|>1/(1+2s)$. Testing on the point with $j$-th absolute coordinate one, all others $1-\epsilon$, and signs matching $v$, gives
+\[
+ |v_j|+(1-\epsilon)\sum_{k\ne j}|v_k|\le1 .
+\]
+The chosen rows for different $j$ must be distinct, since otherwise one row would give $(2-\epsilon)/(1+2s)<1$, which is impossible for $s<1/10$ and $\epsilon<1/4$. Thus every row has $\ell^1$ norm at most $1+2s\epsilon/(1-\epsilon)\le1+s$. Consequently $Q_n/(1+s)\subset P\subset(1+s)K_\epsilon$, giving $(1+s)^2\ge n/(n-\epsilon)$ and $s\ge\epsilon/(3n)$. Taking the infimum proves the claim. Together with the gap asymptotic this shows that no smaller exponent than $n$ works in the geometric lower bound in fixed dimension.
+\end{proof}
+
+\section{The radial moment body}\label{app:ball}
+
+\begin{proof}[Proof of Lemma~\ref{lem:ball}]
+The sets $K_u$ for $u>0$ contain a neighborhood of zero by continuity there and are bounded by integrability and convexity. Outside $K_1$ the potential is at least the gauge of $K_1$, by convexity on rays. Thus $L$ has positive finite radii bounded away from zero and infinity, and $Vw$ is integrable with value zero where $V=+\infty$.
+
+\emph{Convexity and moments.}
+The convexity of $L$ is the case $p=N+2$ of Ball's theorem \cite[Theorem~5]{Ball}. We give a direct proof by a radial change of variables. For nonzero $x$ define
+\[
+ M(x)=\left(p\int_0^\infty r^{p-1}w(rx)\,dr\right)^{-1/p}
+\]
+and set $M(0)=0$. Take $M(x)=M(y)=1$, $0<t<1$ and $z=(1-t)x+ty\ne0$. Let $a,b$ be the increasing quantiles at $u\in(0,1)$ of the densities $pr^{p-1}w(rx)$ and $pr^{p-1}w(ry)$, respectively. On their open support intervals the densities are positive and continuous, so
+\[
+ p a^p w(ax)\frac{a'}a=p b^p w(by)\frac{b'}b=1 .
+\]
+Set $r=((1-t)/a+t/b)^{-1}$ and $\lambda=(1-t)r/a$. Then $1-\lambda=tr/b$ and
+\[
+ rz=\lambda ax+(1-\lambda)by,\quad
+ r=\lambda a+(1-\lambda)b,\quad
+ r'/r=\lambda a'/a+(1-\lambda)b'/b .
+\]
+Two applications of the arithmetic-geometric mean inequality and log concavity give
+\[
+ pr^p w(rz)\frac{r'}r
+ \ge \left(pa^p w(ax)\frac{a'}a\right)^\lambda
+ \left(pb^p w(by)\frac{b'}b\right)^{1-\lambda}=1 .
+\]
+Integration in $u$ gives $M(z)\le1$. Homogeneity and evenness now show that $M$ is a norm with unit ball $L$.
+
+Since $p=N+2$, polar integration gives
+\[
+ \int_L xx^{\mathsf T}\,dx=\int xx^{\mathsf T} w(x)\,dx,\qquad \Cov(Y)=(|L|/Z)\Cov(U_L).
+\] Substituting this and $h(Y)=\log Z+\E V(Y)$ gives the identity in \eqref{eq:ballgap}. The inequality follows from \eqref{eq:ballfit} by $\log u\le u-1$.
+
+\emph{Choice of radial scale.}
+On a fixed ray use the radius of $K_1$ as the unit, write $b=\rho_{K_s}/\rho_{K_1}\in[(1+h)^{-1},1]$, $\rho=\rho_L/\rho_{K_1}$, and use $V,w$ also for the rescaled profiles. The tangent to $x^{N/p}$ at one gives
+\[
+ \frac{\rho^N}N\le \frac1N+\frac{\rho^p-1}{p}.
+\]
+It follows that
+\[
+ p\left(\frac{\rho^N}N-\int_0^\infty r^{N-1}w(r)\,dr\right)
+ \le p\int_0^\infty r^{N-1}(1-r^2)(\one_{\{r\le1\}}-w(r))\,dr .
+\]
+We bound the last expression by $2\int_0^\infty r^{N-1}V(r)w(r)\,dr$, strictly if that integral is positive.
+
+\emph{Inside the unit radius.}
+Put $U(r)=\min\{V(r),sr/b\}$ for $0\le r\le1$. Then $U(r)/r$ is nondecreasing for positive $r$, $U\le s(1+h)$, and $U=V$ up to $b$ since $V(b)\le s$. Positive correlation of $U/r$ with $r^2$ under the weight $r^N\,dr$ gives
+\begin{align*}
+ p\int_0^1 r^{N-1}(1-r^2)(1-e^{-U})\,dr
+ &\le \frac{2p}{p+1}\int_0^1 r^{N-1}U\,dr\\
+ &\le \frac{2p e^{s(1+h)}}{p+1}\int_0^1 r^{N-1}U e^{-U}\,dr .
+\end{align*}
+The final coefficient is strictly below two since $s(1+h)<1/(p+1)\le\log(1+1/p)$. In the layer $b\le r\le1$ we have $p(1-r^2)\le 2ph\le1/16$ and
+\[
+ e^{-U}-e^{-V}\le V-U,\qquad Ve^{-V}-Ue^{-U}\ge (V-U)/4 .
+\]
+Indeed $x e^{-x}$ is concave on $[0,1]$ and its secant from $U\le1/10$ to one has slope at least $1/e-1/10>1/4$. This proves the inner bound.
+
+\emph{Outside the unit radius.}
+If there is positive mass beyond one then $V(1)=1$ and $b<1$. By convexity the slopes of $V$ beyond one are at least $(1-s)/(1-b)\ge(1-s)/h$. Hence, for $k=N-1$ and $k=p-1$, the slopes of $\log(r^k w(r))$ there are at most $-1/(2h)$ on the support. For the probability proportional to $r^{N-1}w(r)\,dr$ on $r>1$, translating the tail integral by $u>0$ gives $\Prb(r-1>u)\le e^{-u/(2h)}$. Thus the mean of $r^2-1$ is at most $4h+8h^2\le5h$. Since $5ph<2$ and $V\ge1$ there, the outer estimate follows with strictness. When the ray ends at one there is no outer term.
+
+Restoring the common factor $\rho_{K_1}^N$ and integrating proves the volume estimate, strictly if $\int Vw>0$. When this integral vanishes the law is uniform on its support. Finally, integration up to $b$ yields $\rho^p\ge b^p e^{-s}$. The bound $w\le1$ up to one and the slope bound for $k=p-1$ beyond one give $\rho^p\le1+2ph$. Taking roots proves both inclusions.
+\end{proof}
+
+\section{From the moment body to the density}\label{app:density}
+
+We keep the notation of Section~\ref{sec:density} and complete the proof of Theorem~\ref{th:density}.
+
+\subsection{Recovering the horizontal density}
+
+For $x$ in the interior of the support of $X$ put
+\[
+ A(x)=p\int_0^1 t^{p-1}w(tx)\,dt,\qquad
+ \Gamma(x)=-\log A(x),\qquad y=x A(x)^{1/p}.
+\]
+We have $0\le\Gamma\le V$. Along the ray $x=r\theta$ the new radius to power $p$ is $p\int_0^r t^{p-1}w(t\theta)\,dt$. Thus the radial change increases strictly and fills the interior of $M$ on that ray, since the projection equals the central section. The gauge of $L$ at $(x,e_1)$ with $e_1$ a vertical unit coordinate is $A(x)^{-1/p}$. Hence $(y,A(x)^{1/p}e_1)$ is on the boundary of $L$, so $a(y)=A(x)^{1/p}$ by continuity of $a$ on the interior of $M$. Differentiating the radial integral and using polar volume in dimension $n$ gives
+\begin{equation}\label{eq:radialpush}
+ dy=w(x)a(y)^{n-p}\,dx,\qquad
+ w(x)\,dx=a(y)^{n+2}\,dy,\qquad Z=\int a(y)^{n+2}\,dy.
+\end{equation}
+Endpoints have zero volume. Put $R(y)=V(y/a(y))-\Gamma(y/a(y))$ on the interior of $M$. We will bound the integral of this nonnegative function.
+
+Let $\mu_0,\mu_1$ be the probability laws with densities $a^n/B$ and $a^{n+2}/Z$, respectively. By \eqref{eq:radialpush} the change of variables sends $X$ to $\mu_1$. Since $d\mu_1/d\mu_0=a^2 B/Z$,
+\begin{equation}\label{eq:heightentropy}
+ \int R\,d\mu_1=\Delta+\tfrac p2 D(\mu_1\Vert\mu_0),
+ \qquad D(\mu_1\Vert\mu_0)=\int\log(d\mu_1/d\mu_0)\,d\mu_1 .
+\end{equation}
+To control the relative entropy use $\log v\le v-1$ at $v=B b^2/Z$, obtaining
+\[
+ Z D(\mu_1\Vert\mu_0)
+ \le b^2\int_M a^n\psi(a^2/b^2)\,dy,\qquad
+ \psi(v)=1-v+v\log v .
+\]
+Write $u=-n\log a$ on the interior of $M$. We have $\psi(e^{-t})\le C t^2$ for $t\ge-1$ by Taylor's formula near zero and boundedness for $t\ge1$. Taking $t=2(u+\log b^n)/n$, it suffices to estimate
+\[
+ \int_M e^{-u}(u+\log b^n)^2\,dy\lesssim E_0 .
+\]
+For $u\le1$ the integrand is at most $C|a^n-b^n\one_P|$, by the mean value theorem in $P$ and directly elsewhere. For $u>1$ the absolute difference is at least $e^{-u}$, as $b^n\ge 2/e$.
+
+Let $J(t)=|\{y\in M:a(y)\ge e^{-t/n}\}|$. The function $J^{1/n}$ is concave for $t>0$ by concavity of $a$, convexity of the threshold and Brunn--Minkowski. Also $|M|\le2J(1)$ by \eqref{eq:productcubes}, since $\alpha\ge e^{-1/n}$ and $((1+2\eta)/\alpha)^n\le 2$. For $t\ge2$ this gives
+\[
+ J(t)-J(1)\le 2(t-1)(J(2)-J(1)).
+\]
+Indeed use the secant from 1 to 2 for the root, then compare derivatives of the $n$th power between $J(1)^{1/n}$ and $|M|^{1/n}$. Consequently
+\[
+ \int_{u>1}e^{-u}(u+\log b^n)^2\,dy
+ \le\sum_{j\ge1}e^{-j}(j+2)^2(J(j+1)-J(j))
+ \lesssim J(2)-J(1)\le e^2 E_0.
+\]
+This proves $Z D(\mu_1\Vert\mu_0)\lesssim E_0/n^2$. In particular
+\begin{equation}\label{eq:radialerror}
+ \int_M a^{n+2}R\,dy\lesssim Z\Delta+E_0/n .
+\end{equation}
+
+\subsection{Overlap with a uniform law}
+
+Take $P_*=P/b$. By \eqref{eq:radialpush} and the bounded derivative of $t^{1+2/n}$ on $[0,\max(1,b^n)]$,
+\[
+ \left|Z-b^p\operatorname{vol}(P_*)\right|
+ =\left|Z-b^{n+2}\operatorname{vol}(P)\right|\lesssim E_0 .
+\]
+For $y$ in $P$ and in the interior of $M$, put $x'=y/\max(b,a(y))$. This is an injective map into $P_*$ since its denominator is nonincreasing along rays. The radial volume derivative in dimension $n$ is at least $\max(b,a(y))^{-n}$, by differentiating on compact interior ray intervals where $a$ is Lipschitz and exhausting each ray. Since $w$ is nonincreasing along rays,
+\[
+ w(x')\ge w(y/a(y))=a(y)^p e^{-R(y)}.
+\]
+Thus
+\[
+ \int_{P_*}\min(w(x),b^p)\,dx
+ \ge\int_{P\cap M}e^{-R(y)}
+     \frac{\min(a(y),b)^p}{\max(a(y),b)^n}\,dy .
+\]
+For $0<a\le b$ the fraction is $a^{n+2}(a/b)^n$. For $a\ge b$ it is $b^{n+2}(b/a)^n$. In both cases it is at most $a^{n+2}$, with difference at most $C|a^n-b^n|$ by the same power derivative bound and $1-1/t\le t-1$ for $t\ge1$. The further loss from $1-e^{-R}$ is bounded by $C(Z\Delta+E_0/n)$ by \eqref{eq:radialerror}, and $\int_{y\notin P}a^{n+2}\,dy\le E_0$. Hence the overlap on the left is at least $Z-C(E_0+Z\Delta)$. Put $Z'=b^p\operatorname{vol}(P_*)$. The overlap of the two normalized densities $w/Z$ and $b^p\one_{P_*}/Z'$ is at least the integral on the left divided by $\max(Z,Z')$. This, the bound $|Z-Z'|\lesssim E_0$ and \eqref{eq:sectionvariation} and \eqref{eq:productgap} give
+\[
+ \TV(X,U_{P_*})\lesssim E_0/Z+\Delta\lesssim G(X).
+\]
+In the equality case the displayed estimate gives $X=U_{P_*}$ in law. Every uniform law on a centered parallelepiped has zero gap. This proves Theorem~\ref{th:density}.
+
+\subsection{The total variation neighborhood}
+\begin{proof}[Proof of Corollary~\ref{cor:near}]
+Put $Q=Q_n$, $s=10^{-7}/n$, $\eta=10^{-6}/(32n)$ and $r=\eta/8$. By an invertible linear change we may assume
+\[
+ \delta=\TV(X,U_Q)< \frac{s}{16}r^n.
+\]
+Let $F=|Q|f$ for the upper semicontinuous density $f$ of $X$. Both $\int_Q(1-F)_+\,dU_Q$ and $\int_Q(F-1)_+\,dU_Q$ are at most $\delta$. We first show that $F(0)<e^{s/2}$. On
+\[
+ A=\{x\in Q:F(x)\ge e^{-s/(4n)}\}
+\]
+the relative volume satisfies $|A|/|Q|\ge1-8n\delta/s>1/2$. If $F(0)\ge e^{s/2}$, log concavity gives $F((1-1/n)x)\ge e^{s/(4n)}$ for all $x\in A$. The contracted set has relative volume at least $1/8$, as $(1-1/n)^n\ge1/4$. This implies $\delta\ge s/(32n)$, a contradiction.
+
+The set $B=\{x\in Q:F(x)\ge e^{-s/4}\}$ now lies in $K_s$, and its complement in $Q$ has relative volume at most $8\delta/s<r^n/2$. Every corner box of side $2r$ meets $B$. By testing each linear functional at a chosen point in the box at one of its maximizing vertices, we obtain $(1-2r)Q\subset K_s$.
+
+If some $x\in K_1$ has first coordinate exceeding $1+2r$, take the part of $B$ with first coordinate at least $1-2r$. Its relative volume is at least $r/2$. The midpoints with $x$ lie outside $Q$ and in $K_1$, where $F\ge e^{-1}F(0)\ge e^{-1}(1-\delta)\ge1/4$. Thus $\delta\ge\Prb(X\notin Q)\ge 2^{-n}r/8$, impossible. The same argument in each signed coordinate yields $K_1\subset(1+2r)Q$. Rescale by $(1+2r)^{-1}$ and use $(1+2r)/(1-2r)\le1+\eta$ to apply Theorem~\ref{th:density}. The converse estimate comes from Theorem~\ref{th:upper}.
+
+For the weak assertion it suffices to consider convergence to $U_Q$. Given $0<\epsilon<1$, put an open box of side $\epsilon$ just inside each vertex of $Q$. Their probabilities converge to their positive uniform masses, since the boundaries are null. Eventually each contains a point where $F\ge1-\epsilon$. As above their convex hull contains $(1-\epsilon)Q$ and log concavity gives the same bound there. Consequently the overlap with $U_Q$ is at least $(1-\epsilon)^{n+1}$. Letting $\epsilon$ decrease to zero proves total variation convergence in fixed dimension and hence the assertion.
+\end{proof}
+
+\section{Transport to the nearest cube}\label{app:transport}
+
+We keep the notation of Section~\ref{sec:transport} and prove Theorem~\ref{th:transport}.
+
+\subsection{Returning the exterior mass to the cube}
+
+First let $Y$ have an even log-concave density $f$, without a covariance assumption, and suppose $\delta=\TV(Y,U)<1/(64n^2)$. We will prove
+\begin{equation}\label{eq:transfixed}
+ W_2(Y,U)^2\lesssim\Phi_n(\delta).
+\end{equation}
+Assume $\delta>0$, since otherwise the laws coincide. Write $Q=Q_n$, $F=2^n f$. On a subset of $Q$ of relative volume at least $3/4$, we have $F\ge1-4\delta$ by $\int_Q(1-F)_+\,dU\le\delta$. If $F(0)\ge e$, contracting this set by $1-1/n$ gives $\log F\ge1/n-8\delta\ge1/(2n)$ on relative volume at least $3/16$ by log concavity. This contradicts $\int_Q(F-1)_+\,dU\le\delta$. Hence $F\le F(0)\le e$ everywhere.
+
+For either sign and each coordinate, $H(t)=\Prb(\pm Y_i>t)$ is log-concave. To see this directly put $V=-\log(f/f(0))$. For a positive integer $k$ the set of $(x,z)\in\R^n\times\R^k$ satisfying $V(x)/k+|z|\le1$ is convex. The volume of its intersection with $\{\pm x_i>t\}$ is log-concave in $t$ by Brunn--Minkowski. After division by the unit ball volume in dimension $k$, this volume is the integral of $(1-V/k)_+^k$ over the half-space. The integrand converges to $e^{-V}$ and is bounded by it, proving the assertion.
+
+We have $H(1)\le\delta$ and $H(1-8\delta)\ge3\delta$ by comparison with $U$. Extrapolating the secant of $\log H$ when $H(1)>0$ and taking a union bound gives
+\[
+ \Prb(R>1+u)\le 2n\delta\,e^{-cu/\delta},\qquad
+ R=\|Y\|_\infty,\quad u\ge0,\quad c=(\log3)/8 .
+\]
+Define $Z=Y$ for $R\le1$, $Z=Y/R^2$ for $1<R\le1+1/n$, and take $Z$ independently uniform on $Q$ on the remaining event. In the middle shell $|Y-Z|\le2\sqrt n(R-1)$. In the last region $|Y-Z|\le\sqrt n(R+1)$. Integrating the tail bound yields
+\[
+ \E|Y-Z|^2\lesssim n^2\delta^3+n^2\delta\,e^{-c/(n\delta)}\lesssim\delta^2.
+\]
+Indeed $\E(R-1)_+^2\lesssim n\delta^3$ and integrating the bound for $R$ above $1+1/n$ against $2(u+2)\,du$, including the initial boundary term, bounds $\E[(R+1)^2\one_{\{R>1+1/n\}}]$ by an absolute constant times $2n\delta\,e^{-c/(n\delta)}$. Use $e^{-x}\le Cx^{-4}$ and $n^2\delta\le1$ in the last inequality. The middle map reverses each radial interval and has absolute Jacobian determinant $R^{-2n}$ by polar integration. Thus the density of $Z$ relative to $U$ is at most $e+e(1+1/n)^{2n}+1$. Also $\TV(Z,U)\le2\delta$ because $Z$ differs from $Y$ on a set of probability at most $\delta$.
+
+\subsection{A flow on the cube}
+
+Write $1+g$ for the density of $Z$ relative to $U$, so that
+$\int g\,dU=0$, $\|g\|_1\le4\delta$, $\|g\|_\infty\lesssim1$ and $\|g\|_2^2\lesssim\delta$ in the norms of $U$. For the Neumann heat semigroup $P_t=\exp(t\Delta)$ on $Q$ we claim
+\begin{equation}\label{eq:transheat}
+ W_2(Z,U)^2\le4\int_0^\infty\langle g,P_tg\rangle_{L^2(U)}\,dt .
+\end{equation}
+This is the analogue on the cube of the comparison of Peyre \cite[Theorem~1]{Peyre} between quadratic transport and the weighted negative Sobolev norm. We give a direct proof with a reparametrized linear interpolation of the densities.
+
+First smooth the density by replacing $g$ by $P_\epsilon g$, which preserves nonnegativity of $1+g$ by even reflection of the interval heat flow. For this smooth version solve $-\Delta v=g$ with zero mean and zero normal derivative by the cosine expansion. For $0\le s<1$ define densities and fluxes relative to $U$ by
+\[
+ \rho_s=1+(2s-s^2)g,\qquad j_s=2(1-s)\nabla v .
+\]
+Then $\partial_s\rho_s+\operatorname{div}j_s=0$, with $j_s$ tangent to the faces. Up to any time strictly below one the velocity $j_s/\rho_s$ is smooth since $\rho_s\ge(1-s)^2$. Its flow stays in $Q$ and transports $U$ to $\rho_s\,dU$ by the continuity equation. Cauchy--Schwarz along each path bounds the expected squared displacement by
+\[
+ \int_0^1\int_Q\frac{|j_s|^2}{\rho_s}\,dU\,ds
+ \le4\int_Q|\nabla v|^2\,dU
+ =4\int_0^\infty\langle g,P_t g\rangle_{L^2(U)}\,dt .
+\]
+The last equality follows by integrating each exponential in the cosine expansion. Let $s\uparrow1$ and then $\epsilon\downarrow0$, using compactness of $Q$ and monotone convergence of the nonnegative spectral sum. This gives \eqref{eq:transheat}.
+
+For $0<t\le1$ the interval kernel relative to uniform probability is bounded by
+\[
+ 1+2\sum_{j\ge1}e^{-\pi^2 j^2 t/4}\le C_0/\sqrt t
+\]
+for an absolute $C_0>1$. The cube kernel is the product of these kernels. Using the $L^1$ and $L^2$ bounds separately, then the first positive eigenvalue for times beyond one, gives
+\[
+ \langle g,P_tg\rangle_{L^2(U)}\lesssim
+ \begin{cases}
+ \min\{\delta,\delta^2(C_0/\sqrt t)^n\},&0<t\le1,\\
+ e^{-\pi^2(t-1)/4}\min\{\delta,\delta^2 C_0^n\},&t\ge1 .
+ \end{cases}
+\]
+Set $t_0=C_0^2\delta^{2/n}$. If $t_0\ge1$ the whole integral is bounded by $C\delta\le C\delta t_0$. Otherwise the part up to $t_0$ costs at most $C\delta t_0$. On $[t_0,1]$ integrate $C\delta(t_0/t)^{n/2}$ to get at most $2C\delta t_0/(n-2)$ for $n>2$ and $C\delta t_0\log(1/t_0)$ for $n=2$. The last interval costs at most $C\delta t_0^{n/2}\le C\delta t_0$. This proves \eqref{eq:transfixed} by \eqref{eq:transheat} and the triangle inequality.
+
+\subsection{Isotropic coordinates}
+
+To deduce \eqref{eq:transTV}, take $A$ invertible with $\delta=\TV(X,U_{AQ})<1/(64n^2)$ and put $Y=A^{-1}X$. Then $\TV(Y,U)=\delta$. In any unit direction, the missing second moment relative to $U$ is at most $n\delta$, since $|x|^2\le n$ on $Q$. Hence
+\[
+ \Cov(Y)=(A^{\mathsf T}A)^{-1}\succeq(1/3-n\delta)I,\qquad
+ \|A\|_{\mathrm{op}}\le2 .
+\]
+In the right singular basis of $A$ the standard deviations of $Y$ are $1/\sigma_i(A)$. The reverse triangle inequality in scalar $L^2$ in each coordinate, summed and minimized over couplings with $U$, gives
+\[
+ \sum_i\big(1/\sigma_i(A)-1/\sqrt3\big)^2\le W_2(Y,U)^2 .
+\]
+For the polar factorization $A=O(A^{\mathsf T}A)^{1/2}$ this implies
+$\|A-\sqrt3 O\|_{\mathrm F}^2\le12 W_2(Y,U)^2$. Apply $A$ to a coupling of $Y,U$, then use the same $U$ for its two linear images to get
+\[
+ \mathcal W(X)\le2W_2(Y,U)+\|A-\sqrt3 O\|_{\mathrm F}/\sqrt3\le4W_2(Y,U).
+\]
+Use \eqref{eq:transfixed} and let $\delta\downarrow d(X)$ to obtain \eqref{eq:transTV}. The neighborhood of Corollary~\ref{cor:near} lies within the indicated range. There $d(X)\lesssim G(X)$, so \eqref{eq:transG} follows by monotonicity and $\Phi_n(Cv)\le C^2\Phi_n(v)$ for $C\ge1$.
+
+\subsection{Sharpness after optimizing the orientation}
+
+Fix $n$ and take the bodies $K_\epsilon$ in the proof of Proposition~\ref{prop:sharp}, obtained by imposing $\sum_i |x_i|\le n-\epsilon$ on $Q$. Write $a=\epsilon^n/n!$. We proved there that $d(K_\epsilon)$ and $G(K_\epsilon)$ are each of order $a$ for fixed $n$. The covariance is $(1/3+O(a))I$, so rescaling $U_{K_\epsilon}$ to covariance $I/3$ costs $O_n(a)$ in $W_2$. Denote the rescaled law by $\mu_\epsilon$. Here and below a subscript $n$ allows dependence on the fixed dimension.
+
+For $n\ge3$ the part of $Q$ within Euclidean distance $\epsilon/(2\sqrt n)$ of a chosen vertex has uniform mass at least $c_n\epsilon^n$ and distance at least $\epsilon/(2\sqrt n)$ from $K_\epsilon$. Indeed the function $\sum_i|x_i|$ is $\sqrt n$-Lipschitz. Thus $W_2(U,U_{K_\epsilon})^2\ge c'_n\epsilon^{n+2}$.
+
+For $n=2$ we use the $1$-Lipschitz map $x\mapsto|x-(1,1)|$. For $\epsilon\le r\le1$ the resulting distribution functions for $U$ and $U_{K_\epsilon}$ are
+\[
+ F(r)=\pi r^2/16,\qquad F_\epsilon(r)=\frac{F(r)-\epsilon^2/8}{1-\epsilon^2/2}.
+\]
+Indeed the quarter disk contains the entire cut at that vertex and misses the other three. The two radial distances have least squared coupling cost when paired by equal quantiles. To verify this, for any coupling of nonnegative variables $S,T$ with these laws write
+\[
+ \E ST=\int_0^\infty\!\!\int_0^\infty \Prb(S>u,T>v)\,du\,dv .
+\]
+The integrand is at most the smaller of the two tail probabilities. Applying both increasing quantile functions to one uniform random variable makes the two tail events nested for every $u,v$, attaining the bound. This maximizes $\E ST$ and hence minimizes $\E(S-T)^2$.
+
+For $\epsilon\le r\le1/2$, the matching radius $s=F_\epsilon^{-1}(F(r))$ satisfies
+\[
+ s^2-r^2=\epsilon^2(2/\pi-r^2/2)\asymp\epsilon^2 .
+\]
+Indeed this formula gives $s\in[\epsilon,1]$ for small $\epsilon$, and $s\le C r$. Every coupling of the original vectors induces a coupling of their distances, so
+\[
+ W_2(U,U_{K_\epsilon})^2
+ \gtrsim\int_\epsilon^{1/2}(\epsilon^2/r)^2\,dF(r)
+ \gtrsim\epsilon^4\log(1/\epsilon).
+\]
+In both cases the rescaling cost in distance is of smaller order. Thus $W_2(U,\mu_\epsilon)^2\ge c_n\Phi_n(a)$ for small $\epsilon$.
+
+Finally choose $O$ minimizing $W_2(\mu_\epsilon,OU)$ by compactness. Since $\mu_\epsilon$ converges to $U$ in $W_2$, every limit of minimizing matrices preserves $Q$ and hence permutes its signed face normals. Multiplying $O$ on the right by a suitable signed permutation leaves $OU$ unchanged in law and ensures $D=\|O-I\|_{\mathrm F}\to0$. For $i\ne j$ the moment of $x_i^3x_j$ vanishes under $\mu_\epsilon$ by reflection. With $Y=OU$, expansion using independence and orthogonality gives
+\[
+ \E Y_i^3Y_j=(1/5-3/9)\sum_k O_{ik}^3 O_{jk}.
+\]
+The polynomial $x_i^3x_j$ is Lipschitz on a common bounding ball in this dimension. The sum on the right equals $O_{ji}+O_n(D^2)$, and $O_{ii}-1=O(D^2)$ by orthogonality. Comparing moments in a coupling therefore gives
+\[
+ D\le C_n W_2(\mu_\epsilon,OU)+C_n D^2.
+\]
+For small $\epsilon$ we absorb the last term. Coupling $U$ and $OU$ by the same sample gives
+\[
+ W_2(\mu_\epsilon,U)\le W_2(\mu_\epsilon,OU)+D/\sqrt3
+ \le (1+2C_n/\sqrt3)\,W_2(\mu_\epsilon,OU).
+\]
+Thus $W_2(\mu_\epsilon,OU)^2\ge c_n\Phi_n(a)$ for a possibly smaller $c_n>0$. Scaling both laws by $\sqrt3$ proves sharpness in \eqref{eq:transTV} and \eqref{eq:transG}, completing the proof of Theorem~\ref{th:transport}.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\small
+\begin{thebibliography}{99}
+\bibitem{Ball}
+K.~Ball, \emph{Logarithmically concave functions and sections of convex sets in $\R^n$}, Studia Math. \textbf{88} (1988), 69--84.
+\href{https://doi.org/10.4064/sm-88-1-69-84}{doi:10.4064/sm-88-1-69-84}
+\bibitem{BB}
+T.~Bisztriczky and K.~B\"or\"oczky, Jr., \emph{About the centroid body and the ellipsoid of inertia}, Mathematika \textbf{48} (2001), no.~1--2, 1--13.
+\bibitem{Bourgain}
+J.~Bourgain, \emph{On high-dimensional maximal functions associated to convex bodies}, Amer. J. Math. \textbf{108} (1986), no.~6, 1467--1476.
+\bibitem{FMS}
+M.~Fradelizi and F.~Mar\'in Sola, \emph{Entropy, slicing problem and functional Mahler's conjecture}, Indiana Univ. Math. J. \textbf{75} (2026), no.~3, 825--843. Numbers and pages are cited from \href{https://arxiv.org/abs/2406.07406v1}{arXiv:2406.07406v1}
+\bibitem{Gardner}
+R.~J.~Gardner, \emph{Geometric Tomography}, 2nd ed., Encyclopedia Math. Appl. \textbf{58}, Cambridge Univ. Press, New York, 2006. Page numbers with the word Update refer to the author's \emph{Corrections and Update}, version 3.0, September 14, 2026, \href{https://faculty.gardner.wwu.edu/Update\%20Version\%203_0.pdf}{faculty.gardner.wwu.edu}
+\bibitem{Goel}
+D.~Goel, \emph{The Sharp Slicing Conjecture for Symmetric Convex Bodies and Its Entropy Form Stand or Fall Together, Equality Cases Included}, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.25664165}{doi:10.5281/zenodo.25664165}
+\bibitem{GoelB}
+D.~Goel, \emph{Even Isotropic Log-Concave Laws Near the Cube Have Nearly the Cube's Entropy per Dimension, with Sharp Exponents}, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.25670096}{doi:10.5281/zenodo.25670096}
+\bibitem{GoelF}
+D.~Goel, \emph{No Symmetric Convex Body with Parallel Box or Ellipsoid Sections Centered on a Line Beats the Cube's Isotropic Constant}, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.25675607}{doi:10.5281/zenodo.25675607}
+\bibitem{GoelG}
+D.~Goel, \emph{A Nearly Uniform Cube Projection Carries the Sharp Slicing Bound from the Sections to the Whole Symmetric Convex Body}, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.25675794}{doi:10.5281/zenodo.25675794}
+\bibitem{GoelH}
+D.~Goel, \emph{Symmetric Convex Bodies within a Small Dimension-Free Total Variation Distance of the Cube Satisfy the Sharp Slicing Conjecture}, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.25678433}{doi:10.5281/zenodo.25678433}
+\bibitem{GoelI}
+D.~Goel, \emph{A Convex Body Almost Equal to a High-Dimensional Cube Can Be Almost Disjoint from Every Parallelepiped with the Same Covariance}, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.25678899}{doi:10.5281/zenodo.25678899}
+\bibitem{GoelT}
+D.~Goel, \emph{Random Midpoint Intersections Reduce the Symmetric Cube Conjecture and Satisfy a Sharp Local Bound Near Parallelepipeds}, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.25694150}{doi:10.5281/zenodo.25694150}
+\bibitem{Guan}
+Q.~Guan, \emph{A note on Bourgain's slicing problem}, preprint (2024), \href{https://arxiv.org/abs/2412.09075}{arXiv:2412.09075}
+\bibitem{Kim}
+J.~Kim, \emph{Minimal volume product near Hanner polytopes}, J. Funct. Anal. \textbf{266} (2014), no.~4, 2360--2402, \href{https://doi.org/10.1016/j.jfa.2013.08.008}{doi:10.1016/j.jfa.2013.08.008}
+\bibitem{KR}
+J.~Kim and S.~Reisner, \emph{Local minimality of the volume-product at the simplex}, Mathematika \textbf{57} (2011), no.~1, 121--134, \href{https://doi.org/10.1112/S0025579310001555}{doi:10.1112/S0025579310001555}
+\bibitem{Kipp}
+C.~Kipp, \emph{Isotropic constants and regular polytopes}, Adv. Math. \textbf{476} (2025), 110361. Numbers and pages are cited from \href{https://arxiv.org/abs/2407.01353v2}{arXiv:2407.01353v2}
+\bibitem{KippS}
+C.~Kipp, \emph{Shadow systems, decomposability and isotropic constants}, Discrete Comput. Geom. \textbf{76} (2026), no.~3, 1391--1425, \href{https://doi.org/10.1007/s00454-026-00829-7}{doi:10.1007/s00454-026-00829-7} (numbers and pages are cited from \href{https://arxiv.org/abs/2411.08722v2}{arXiv:2411.08722v2})
+\bibitem{KM}
+C.~Kipp and E.~Milman, \emph{A simple proof of the slicing theorem via Gaussian transport}, preprint (2026), \href{https://arxiv.org/abs/2611.41211v1}{arXiv:2611.41211v1}
+\bibitem{KL}
+B.~Klartag and J.~Lehec, \emph{Affirmative resolution of Bourgain's slicing problem using Guan's bound}, Geom. Funct. Anal. \textbf{35} (2025), no.~4, 1147--1168.
+\bibitem{LedouxA}
+M.~Ledoux, \emph{A simple analytic proof of an inequality by P.~Buser}, Proc. Amer. Math. Soc. \textbf{121} (1994), no.~3, 951--959.
+\bibitem{LedouxB}
+M.~Ledoux, \emph{Spectral gap, logarithmic Sobolev constant, and geometric bounds}, Surv. Differ. Geom. \textbf{9}, Int. Press, Somerville, MA, 2004, 219--240.
+\bibitem{Magazinov}
+A.~Magazinov, \emph{A proof of a conjecture by Haviv, Lyubashevsky and Regev on the second moment of a lattice Voronoi cell}, Adv. Geom. \textbf{20} (2020), no.~1, 117--120. Pages are cited from \href{https://arxiv.org/abs/1707.03809v2}{arXiv:1707.03809v2}
+\bibitem{NPRZ}
+F.~Nazarov, F.~Petrov, D.~Ryabogin and A.~Zvavitch, \emph{A remark on the Mahler conjecture: local minimality of the unit cube}, Duke Math. J. \textbf{154} (2010), no.~3, 419--430, \href{https://doi.org/10.1215/00127094-2010-042}{doi:10.1215/00127094-2010-042}
+\bibitem{OpenAI}
+OpenAI, \emph{A sharp entropy bound and the simplex inequality for isotropic constants}, preprint, October 5, 2026, \href{https://github.com/openai/math/tree/main/preprints/A-sharp-entropy-bound-and-the-simplex-inequality-for-isotropic-constants-October-5-2026}{github.com/openai/math}
+\bibitem{Peyre}
+R.~Peyre, \emph{Comparison between $W_2$ distance and $\dot H^{-1}$ norm, and localization of Wasserstein distance}, ESAIM Control Optim. Calc. Var. \textbf{24} (2018), no.~4, 1489--1501, \href{https://arxiv.org/abs/1104.4631v2}{arXiv:1104.4631v2}
+\bibitem{RSD}
+O.~Regev and N.~Stephens-Davidowitz, \emph{A reverse Minkowski theorem}, Ann. of Math. (2) \textbf{199} (2024), no.~1, 1--49, \href{https://doi.org/10.4007/annals.2024.199.1.1}{doi:10.4007/annals.2024.199.1.1} (sections cited from \href{https://arxiv.org/abs/1611.05979v6}{arXiv:1611.05979v6})
+\end{thebibliography}
+\end{document}
